@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>电子书 - 叮叮书店</title>
+<meta name="keywords" content="电子书,IT电子书,计算机电子书,叮叮书店">
+<meta name="description" content="叮叮书店电子书专区，支持 PDF / EPUB / MOBI 多格式，即买即读">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="image/image2.jpg" type="image/jpg">
+
+<style>
+/* ================= 设计令牌（与 index.html 完全一致） ================= */
+:root {
+    --brand:        #ff6b35;
+    --brand-dark:   #e85a28;
+    --brand-soft:   #fff3ee;
+    --ink:          #1f2d3d;
+    --ink-2:        #54657a;
+    --ink-3:        #93a1b0;
+    --line:         #e8ebf0;
+    --bg:           #f5f6f8;
+
+    --r-s: 6px;
+    --r-m: 10px;
+    --r-l: 16px;
+
+    --sh-1: 0 1px 2px rgba(31,45,61,.06);
+    --sh-2: 0 6px 18px rgba(31,45,61,.08);
+    --sh-brand: 0 10px 24px rgba(255,107,53,.18);
+
+    --ease: .22s cubic-bezier(.4,0,.2,1);
+}
+
+/* ================= 基础重置 ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--ink-2);
+    background-color: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--ease);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    border: none;
+}
+
+ul, li {
+    list-style: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+::selection {
+    background-color: var(--brand);
+    color: #fff;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #eef1f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #c3cbd5;
+    border: 2px solid #eef1f5;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--brand);
+}
+
+.container {
+    width: 100%;
+    max-width: 1232px;
+    margin-inline: auto;
+    padding-inline: 16px;
+}
+
+/* ================= 1. 顶部广告条 ================= */
+.top-advert {
+    background: linear-gradient(90deg, #fff1ea, #ffe4d8 50%, #fff1ea);
+    color: var(--brand-dark);
+    text-align: center;
+    padding: 9px 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ================= 2. 头部 ================= */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+}
+
+.logo-box img {
+    height: 46px;
+    width: 46px;
+    object-fit: cover;
+    border-radius: var(--r-m);
+    box-shadow: var(--sh-1);
+}
+
+.logo-text {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.search-box {
+    flex: 1;
+    max-width: 560px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    height: 42px;
+    padding: 0 110px 0 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 21px;
+    background: #fafbfc;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+    outline: none;
+    transition: all var(--ease);
+}
+
+.search-box input::placeholder {
+    color: var(--ink-3);
+}
+
+.search-box input:focus {
+    border-color: var(--brand);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255,107,53,.12);
+}
+
+.search-box button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 92px;
+    height: 34px;
+    background-color: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 17px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color var(--ease), box-shadow var(--ease);
+}
+
+.search-box button:hover {
+    background-color: var(--brand-dark);
+    box-shadow: var(--sh-brand);
+}
+
+.search-box button:active {
+    transform: scale(.95);
+    box-shadow: none;
+}
+
+.search-box:focus-within button {
+    background-color: var(--brand-dark);
+    box-shadow: var(--sh-brand);
+}
+
+.header-right {
+    margin-left: auto;
+    flex: none;
+    font-size: 14px;
+}
+
+.cart-icon {
+    position: relative;
+    display: inline-block;
+    padding-left: 26px;
+    line-height: 26px;
+    color: var(--ink);
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%231f2d3d"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>') no-repeat left center;
+    background-size: 20px;
+    transition: color var(--ease);
+}
+
+.cart-icon:hover {
+    color: var(--brand);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    left: 16px;
+    min-width: 16px;
+    padding: 0 5px;
+    background-color: var(--brand);
+    color: #fff;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.cart-icon:hover .cart-badge {
+    background-color: var(--brand-dark);
+    animation: badge-pop .42s ease;
+}
+
+@keyframes badge-pop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+
+.cart-badge:empty {
+    display: none;
+}
+
+/* ================= 3. 导航栏 ================= */
+.nav-bar {
+    background-color: var(--ink);
+    height: 44px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-list {
+    display: flex;
+}
+
+.nav-list a {
+    position: relative;
+    display: block;
+    padding: 0 26px;
+    line-height: 44px;
+    font-size: 15px;
+    color: #c9d4e0;
+    transition: color var(--ease);
+}
+
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--brand);
+    transform: translateX(-50%);
+    transition: width var(--ease);
+}
+
+.nav-list a:hover {
+    color: #fff;
+}
+
+.nav-list a:hover::after,
+.nav-list a.active::after {
+    width: 60%;
+}
+
+.nav-list a.active {
+    color: #fff;
+}
+
+/* ================= 4. 主体 ================= */
+.ebook-page {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+/* 面包屑 */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px 0 18px;
+    font-size: 13px;
+    color: var(--ink-3);
+}
+
+.breadcrumb a {
+    color: var(--ink-2);
+}
+
+.breadcrumb a:hover {
+    color: var(--brand);
+}
+
+.breadcrumb .sep {
+    margin: 0 8px;
+    color: #c3cbd5;
+}
+
+.breadcrumb .current {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* --- 电子书 Banner --- */
+.ebook-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 38px 44px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    color: #fff;
+    border-radius: var(--r-l);
+    background: linear-gradient(135deg, #2c3e50, #1f2d3d 55%, #16212b);
+    box-shadow: var(--sh-2);
+}
+
+.ebook-hero::after {
+    content: "";
+    position: absolute;
+    right: -90px;
+    top: -110px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,53,.45), transparent 70%);
+    pointer-events: none;
+}
+
+.hero-text {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #ffb898;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--brand);
+}
+
+.hero-text h1 {
+    margin-bottom: 10px;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.25;
+}
+
+.hero-text p {
+    margin-bottom: 22px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(255,255,255,.72);
+    letter-spacing: .5px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn-primary,
+.btn-ghost {
+    display: inline-block;
+    padding: 10px 26px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 21px;
+    transition: all var(--ease);
+}
+
+.btn-primary {
+    color: #fff;
+    background-color: var(--brand);
+    box-shadow: 0 8px 20px rgba(255,107,53,.35);
+}
+
+.btn-primary:hover {
+    color: #fff;
+    background-color: var(--brand-dark);
+    transform: translateY(-2px);
+}
+
+.btn-ghost {
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.35);
+}
+
+.btn-ghost:hover {
+    color: #fff;
+    border-color: #fff;
+    background-color: rgba(255,255,255,.1);
+}
+
+.btn-primary:active,
+.btn-ghost:active {
+    transform: translateY(0) scale(.97);
+}
+
+.hero-stats {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: none;
+    gap: 26px;
+}
+
+.hero-stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-left: 26px;
+    border-left: 1px solid rgba(255,255,255,.16);
+}
+
+.hero-stats > div:first-child {
+    padding-left: 0;
+    border-left: none;
+}
+
+.hero-stats strong {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--brand);
+    line-height: 1.1;
+}
+
+.hero-stats span {
+    font-size: 12px;
+    color: rgba(255,255,255,.6);
+    white-space: nowrap;
+}
+
+/* --- 工具栏 --- */
+.toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-m);
+    box-shadow: var(--sh-1);
+}
+
+.toolbar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.result-count {
+    font-size: 13px;
+    color: var(--ink-3);
+}
+
+.result-count strong {
+    margin: 0 2px;
+    font-size: 16px;
+    color: var(--brand);
+}
+
+.sort {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sort a {
+    padding: 5px 14px;
+    font-size: 13px;
+    color: var(--ink-2);
+    background-color: #fafbfc;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    transition: all var(--ease);
+}
+
+.sort a:hover {
+    color: var(--brand);
+    border-color: var(--brand);
+}
+
+.sort a.active {
+    color: #fff;
+    background-color: var(--brand);
+    border-color: var(--brand);
+    font-weight: 600;
+}
+
+.filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+}
+
+.filter-chips button {
+    padding: 6px 15px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ink-2);
+    background-color: #fafbfc;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all var(--ease);
+}
+
+.filter-chips button:hover {
+    color: var(--brand);
+    border-color: var(--brand);
+}
+
+.filter-chips button.active {
+    color: #fff;
+    background-color: var(--brand);
+    border-color: var(--brand);
+    font-weight: 600;
+}
+
+/* --- 电子书网格 --- */
+.ebook-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+    gap: clamp(12px, 2vw, 20px);
+}
+
+/* --- 电子书卡片 --- */
+.ebook-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-m);
+    overflow: hidden;
+    transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+.ebook-cover {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #fafbfc;
+}
+
+.ebook-cover img {
+    width: 100%;
+    height: 100%;
+    padding: 14px;
+    object-fit: contain;
+    transition: transform var(--ease);
+}
+
+.format-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    padding: 2px 8px;
+    font-size: 11px;
+    letter-spacing: .5px;
+    color: #fff;
+    background: rgba(31,45,61,.82);
+    border-radius: 4px;
+    backdrop-filter: blur(2px);
+}
+
+.ebook-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 12px 14px 14px;
+}
+
+.ebook-info h3 {
+    height: 40px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    color: var(--ink);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.ebook-info .author {
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--ink-3);
+}
+
+.rating {
+    color: var(--brand);
+    font-weight: 600;
+}
+
+.ebook-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.ebook-foot .price {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--brand);
+    line-height: 1;
+    transition: transform var(--ease), color var(--ease);
+}
+
+.ebook-actions {
+    display: flex;
+    flex: none;
+    gap: 6px;
+}
+
+.btn-preview,
+.btn-buy {
+    height: 30px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all var(--ease);
+}
+
+.btn-preview {
+    color: var(--brand);
+    background-color: #fff;
+    border: 1px solid var(--brand);
+}
+
+.btn-preview:hover {
+    background-color: var(--brand-soft);
+}
+
+.btn-buy {
+    color: #fff;
+    background-color: var(--brand);
+    border: 1px solid var(--brand);
+}
+
+.btn-buy:hover {
+    background-color: var(--brand-dark);
+    border-color: var(--brand-dark);
+    box-shadow: var(--sh-brand);
+}
+
+.btn-preview:active,
+.btn-buy:active {
+    transform: scale(.95);
+}
+
+/* --- 空状态 --- */
+.empty-tip {
+    grid-column: 1 / -1;
+    padding: 70px 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink-3);
+    background-color: #fff;
+    border: 1px dashed var(--line);
+    border-radius: var(--r-m);
+}
+
+.empty-tip .big {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 36px;
+}
+
+/* --- 分页 --- */
+.pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.pagination a {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    line-height: 36px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-2);
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: all var(--ease);
+}
+
+.pagination a:hover {
+    color: var(--brand);
+    border-color: var(--brand);
+}
+
+.pagination a.active {
+    color: #fff;
+    background-color: var(--brand);
+    border-color: var(--brand);
+    font-weight: 600;
+}
+
+.pagination a.disabled {
+    color: #c3cbd5;
+    cursor: not-allowed;
+}
+
+.pagination a.disabled:hover {
+    color: #c3cbd5;
+    border-color: var(--line);
+}
+
+/* --- 试读弹窗 --- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: all .28s ease;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-mask {
+    position: absolute;
+    inset: 0;
+    background: rgba(15,23,32,.6);
+    backdrop-filter: blur(3px);
+}
+
+.modal-panel {
+    position: relative;
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 88vh;
+    padding: 26px;
+    overflow-y: auto;
+    background-color: #fff;
+    border-radius: var(--r-l);
+    box-shadow: 0 24px 60px rgba(0,0,0,.32);
+    transform: translateY(16px) scale(.98);
+    transition: transform .28s ease;
+}
+
+.modal.show .modal-panel {
+    transform: translateY(0) scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--ink-3);
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--ease);
+}
+
+.modal-close:hover {
+    color: var(--brand);
+    background-color: var(--brand-soft);
+}
+
+.modal-cover {
+    flex: none;
+    width: 200px;
+    aspect-ratio: 3 / 4;
+    padding: 12px;
+    background: #fafbfc;
+    border: 1px solid var(--line);
+    border-radius: var(--r-m);
+}
+
+.modal-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.modal-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.modal-info h3 {
+    padding-right: 26px;
+    margin-bottom: 8px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+}
+
+.modal-sub {
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--ink-3);
+}
+
+.modal-sub .tag {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--brand);
+    background-color: var(--brand-soft);
+    border-radius: 10px;
+}
+
+.modal-desc {
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--ink-2);
+    text-align: justify;
+    background-color: #fafbfc;
+    border-left: 3px solid var(--brand);
+    border-radius: 0 var(--r-s) var(--r-s) 0;
+}
+
+.modal-excerpt {
+    margin-bottom: 20px;
+}
+
+.modal-excerpt h4 {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.modal-excerpt p {
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 2;
+    color: var(--ink-2);
+    text-align: justify;
+    background-color: #fafbfc;
+    border: 1px dashed var(--line);
+    border-radius: var(--r-s);
+    text-indent: 2em;
+}
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.modal-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--brand);
+    line-height: 1;
+}
+
+.modal-actions .btn-primary {
+    padding: 9px 28px;
+    font-size: 13px;
+}
+
+/* ================= 5. 底部服务保障 ================= */
+.footer-services {
+    background-color: #fff;
+    padding: 32px 0;
+    margin-top: 20px;
+}
+
+.footer-services .container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.service-item {
+    text-align: center;
+}
+
+.service-item h4 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.service-item h4::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 20px;
+    height: 2px;
+    margin-left: -10px;
+    border-radius: 2px;
+    background: var(--brand);
+}
+
+.service-item p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--ink-3);
+}
+
+.service-item a:hover {
+    color: var(--brand);
+}
+
+@media (min-width: 761px) {
+    .footer-services .service-item:not(:last-child) {
+        border-right: 1px dashed var(--line);
+    }
+}
+
+/* ================= 6. 页脚版权 ================= */
+.footer-copyright {
+    background-color: #16212b;
+    padding: 22px 0;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #8899a6;
+}
+
+/* ================= 返回顶部 ================= */
+#backTop {
+    position: fixed;
+    right: 24px;
+    bottom: 50px;
+    z-index: 999;
+    width: 46px;
+    height: 46px;
+    line-height: 46px;
+    text-align: center;
+    font-size: 18px;
+    color: var(--ink);
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: var(--sh-2);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all var(--ease);
+}
+
+#backTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backTop:hover {
+    background: var(--brand);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+#backTop:active {
+    transform: scale(.9);
+}
+
+/* ================= 加购提示 toast ================= */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 40px;
+    z-index: 1001;
+    padding: 11px 26px;
+    font-size: 13px;
+    color: #fff;
+    background-color: var(--ink);
+    border-radius: 22px;
+    box-shadow: var(--sh-2);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(16px);
+    transition: all .3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 隐藏辅助 */
+.hidden {
+    display: none !important;
+}
+
+/* ================= 悬停动效（仅精确指针） ================= */
+@media (hover: hover) and (pointer: fine) {
+    .ebook-card:hover {
+        transform: translateY(-4px);
+        border-color: transparent;
+        box-shadow: var(--sh-2);
+    }
+
+    .ebook-card:hover .ebook-cover img {
+        transform: scale(1.06);
+    }
+
+    .ebook-card:hover .price {
+        transform: scale(1.04);
+        color: var(--brand-dark);
+    }
+}
+
+/* ================= 响应式 ================= */
+@media (max-width: 1000px) {
+    .ebook-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px 28px;
+    }
+
+    .hero-stats {
+        width: 100%;
+        gap: 0;
+    }
+
+    .hero-stats > div {
+        flex: 1;
+        padding-left: 18px;
+    }
+
+    .hero-stats > div:first-child {
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .header .container {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .search-box {
+        order: 3;
+        width: 100%;
+        max-width: none;
+    }
+
+    .header-right {
+        margin-left: auto;
+    }
+
+    .nav-list {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .nav-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-list a {
+        padding: 0 14px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .ebook-page {
+        padding-top: 16px;
+    }
+
+    .ebook-hero {
+        padding: 26px 20px;
+    }
+
+    .hero-stats strong {
+        font-size: 18px;
+    }
+
+    .hero-stats span {
+        font-size: 11px;
+    }
+
+    .footer-services .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 0;
+    }
+
+    .modal-panel {
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .modal-cover {
+        width: 130px;
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .ebook-foot {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .ebook-actions {
+        width: 100%;
+    }
+
+    .btn-preview,
+    .btn-buy {
+        flex: 1;
+    }
+
+    .modal-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* 尊重系统「减少动效」 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. 顶部广告 -->
+<div class="top-advert">
+    万物更新 希望重启 · 电子书限时 6 折 · 即买即读
+</div>
+
+<!-- 2. 头部 -->
+<header class="header">
+    <div class="container">
+        <a href="index.html" class="logo-box">
+            <img src="image/image2.jpg" alt="叮叮书店">
+            <span class="logo-text">叮叮书店</span>
+        </a>
+
+        <div class="search-box">
+            <input type="text" placeholder="搜索电子书 / 作者" id="searchInput" autocomplete="off">
+            <button id="searchButton">搜索</button>
+        </div>
+
+        <div class="header-right">
+            <a href="shopping.html" class="cart-icon">
+                购物车
+                <span class="cart-badge" id="cartBadge"></span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- 3. 导航栏 -->
+<nav class="nav-bar">
+    <div class="container">
+        <ul class="nav-list">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="book.html">图书分类</a></li>
+            <li><a href="ebook.html" class="active">电子书</a></li>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="contact.html">客户服务</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- 4. 主体 -->
+<main class="container ebook-page">
+
+    <!-- 面包屑 -->
+    <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span class="sep">&gt;</span>
+        <span class="current">电子书</span>
+        <span class="sep hidden" id="kwSep">&gt;</span>
+        <span class="current hidden" id="kwCrumb"></span>
+    </div>
+
+    <!-- Banner -->
+    <section class="ebook-hero">
+        <div class="hero-text">
+            <span class="eyebrow">E-BOOK STORE</span>
+            <h1>电子书专区</h1>
+            <p>IT 技术电子书 · 支持 PDF / EPUB / MOBI · 下单即读，多端同步阅读进度</p>
+            <div class="hero-actions">
+                <a href="#list" class="btn-primary">立即选购</a>
+                <a href="#list" class="btn-ghost">查看全部</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div>
+                <strong>5万+</strong>
+                <span>电子书品种</span>
+            </div>
+            <div>
+                <strong>3 种</strong>
+                <span>主流格式</span>
+            </div>
+            <div>
+                <strong>即时</strong>
+                <span>下单即读</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工具栏 -->
+    <div class="toolbar" id="list">
+        <div class="toolbar-top">
+            <span class="result-count">共 <strong id="resultCount">0</strong> 本电子书</span>
+            <div class="sort" id="sortBar">
+                <a href="#" data-sort="default" class="active">默认排序</a>
+                <a href="#" data-sort="price-asc">价格从低到高</a>
+                <a href="#" data-sort="price-desc">价格从高到低</a>
+            </div>
+        </div>
+        <div class="filter-chips" id="filterChips">
+            <button type="button" data-cate="全部电子书" class="active">全部电子书</button>
+            <button type="button" data-cate="前端开发">前端开发</button>
+            <button type="button" data-cate="后端开发">后端开发</button>
+            <button type="button" data-cate="数据库">数据库</button>
+            <button type="button" data-cate="算法与数据结构">算法与数据结构</button>
+            <button type="button" data-cate="人工智能">人工智能</button>
+            <button type="button" data-cate="计算机基础">计算机基础</button>
+        </div>
+    </div>
+
+    <!-- 电子书网格 -->
+    <div class="ebook-grid" id="ebookGrid">
+
+        <article class="ebook-card"
+                 data-cate="前端开发" data-price="59" data-title="JavaScript高级程序设计"
+                 data-format="PDF · EPUB" data-rating="4.9" data-sales="1.2 万"
+                 data-desc="前端开发领域的经典之作，全面覆盖 ES6+ 语法、DOM 操作、异步编程与浏览器兼容性，是每个前端工程师案头必备的参考书。"
+                 data-excerpt="第 1 章 JavaScript 简介。JavaScript 诞生于 1995 年，最初的目的只是处理一些简单的表单验证。谁也没有想到，二十多年后它会成为世界上使用最广泛的编程语言之一……">
+            <div class="ebook-cover">
+                <img src="image/java.jpg" alt="JavaScript高级程序设计" loading="lazy" decoding="async">
+                <span class="format-badge">PDF · EPUB</span>
+            </div>
+            <div class="ebook-info">
+                <h3>JavaScript高级程序设计</h3>
+                <p class="author">[美] 马特·弗里斯比</p>
+                <div class="meta">
+                    <span class="rating">★ 4.9</span>
+                    <span class="sales">已售 1.2 万</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 59.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="前端开发" data-price="45" data-title="深入浅出HTML5"
+                 data-format="PDF" data-rating="4.7" data-sales="8600"
+                 data-desc="从语义化标签到 Canvas、Web Storage、WebSocket，系统讲解 HTML5 新特性，配合大量示例帮助读者快速上手现代 Web 开发。"
+                 data-excerpt="HTML5 并不是一次简单的版本升级，它重新定义了 Web 应用的边界。本章将从 HTML 的历史讲起，带你理解为什么语义化如此重要……">
+            <div class="ebook-cover">
+                <img src="image/html5.jpg" alt="深入浅出HTML5" loading="lazy" decoding="async">
+                <span class="format-badge">PDF</span>
+            </div>
+            <div class="ebook-info">
+                <h3>深入浅出HTML5</h3>
+                <p class="author">朴灵</p>
+                <div class="meta">
+                    <span class="rating">★ 4.7</span>
+                    <span class="sales">已售 8600</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 45.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="前端开发" data-price="39" data-title="CSS世界"
+                 data-format="PDF · EPUB" data-rating="4.8" data-sales="9200"
+                 data-desc="以独特的视角剖析 CSS 的流、盒模型、层叠与选择器，用通俗的语言解释那些看似古怪却自有道理的 CSS 行为。"
+                 data-excerpt="CSS 的世界里，一切皆有因果。当你理解了“流”的概念，很多看似奇怪的布局问题都会豁然开朗……">
+            <div class="ebook-cover">
+                <img src="image/html5.jpg" alt="CSS世界" loading="lazy" decoding="async">
+                <span class="format-badge">PDF · EPUB</span>
+            </div>
+            <div class="ebook-info">
+                <h3>CSS世界</h3>
+                <p class="author">张鑫旭</p>
+                <div class="meta">
+                    <span class="rating">★ 4.8</span>
+                    <span class="sales">已售 9200</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 39.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="前端开发" data-price="69" data-title="Vue.js设计与实现"
+                 data-format="PDF · EPUB · MOBI" data-rating="4.9" data-sales="1.5 万"
+                 data-desc="深入 Vue.js 3 的源码世界，从响应式系统、渲染器到编译器，逐层拆解框架的设计思路与实现细节，是进阶 Vue 开发的必读之作。"
+                 data-excerpt="响应式系统是 Vue.js 的核心。本章将从 Proxy 讲起，一步步构建一个支持依赖收集与派发更新的最小响应式系统……">
+            <div class="ebook-cover">
+                <img src="image/data.jpg" alt="Vue.js设计与实现" loading="lazy" decoding="async">
+                <span class="format-badge">PDF · EPUB · MOBI</span>
+            </div>
+            <div class="ebook-info">
+                <h3>Vue.js设计与实现</h3>
+                <p class="author">霍春阳</p>
+                <div class="meta">
+                    <span class="rating">★ 4.9</span>
+                    <span class="sales">已售 1.5 万</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 69.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="后端开发" data-price="49" data-title="Python编程从入门到实践"
+                 data-format="PDF · EPUB" data-rating="4.8" data-sales="2.3 万"
+                 data-desc="零基础也能读懂的 Python 入门书，前半部分讲语法，后半部分用三个实战项目带你做出小游戏、数据可视化与 Web 应用。"
+                 data-excerpt="Python 是一门简洁而强大的语言。安装好 Python 之后，你只需要一行代码，就能让计算机打印出第一句问候……">
+            <div class="ebook-cover">
+                <img src="image/data.jpg" alt="Python编程从入门到实践" loading="lazy" decoding="async">
+                <span class="format-badge">PDF · EPUB</span>
+            </div>
+            <div class="ebook-info">
+                <h3>Python编程从入门到实践</h3>
+                <p class="author">[美] 埃里克·马瑟斯</p>
+                <div class="meta">
+                    <span class="rating">★ 4.8</span>
+                    <span class="sales">已售 2.3 万</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 49.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="后端开发" data-price="45" data-title="Node.js实战"
+                 data-format="PDF" data-rating="4.6" data-sales="6700"
+                 data-desc="从异步 IO、事件循环到 Express、Koa 框架，结合真实项目讲解 Node.js 服务端开发的完整流程与常见坑点。"
+                 data-excerpt="Node.js 的最大特点是非阻塞 IO。理解事件循环，是写出高性能 Node.js 应用的第一步……">
+            <div class="ebook-cover">
+                <img src="image/java.jpg" alt="Node.js实战" loading="lazy" decoding="async">
+                <span class="format-badge">PDF</span>
+            </div>
+            <div class="ebook-info">
+                <h3>Node.js实战</h3>
+                <p class="author">陈思奇</p>
+                <div class="meta">
+                    <span class="rating">★ 4.6</span>
+                    <span class="sales">已售 6700</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 45.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="后端开发" data-price="52" data-title="Spring Boot开发实战"
+                 data-format="PDF · EPUB" data-rating="4.7" data-sales="9100"
+                 data-desc="基于 Spring Boot 2.x，从自动配置原理讲起，逐步完成 RESTful 接口、数据库访问、安全认证与部署上线的完整实战。"
+                 data-excerpt="Spring Boot 的核心在于“约定优于配置”。本章将带你从零创建一个项目，并解释那些自动配置背后的原理……">
+            <div class="ebook-cover">
+                <img src="image/data.jpg" alt="Spring Boot开发实战" loading="lazy" decoding="async">
+                <span class="format-badge">PDF · EPUB</span>
+            </div>
+            <div class="ebook-info">
+                <h3>Spring Boot开发实战</h3>
+                <p class="author">陈恒</p>
+                <div class="meta">
+                    <span class="rating">★ 4.7</span>
+                    <span class="sales">已售 9100</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 52.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="后端开发" data-price="79" data-title="深入理解Java虚拟机"
+                 data-format="PDF" data-rating="4.9" data-sales="1.8 万"
+                 data-desc="Java 领域的经典神作，全面解析 JVM 内存区域、垃圾收集器、类加载机制与字节码执行引擎，助你理解 Java 底层运行原理。"
+                 data-excerpt="Java 虚拟机并不神秘。当你把一段代码从编译到执行的全过程拆开来看，一切都会变得清晰起来……">
+            <div class="ebook-cover">
+                <img src="image/java.jpg" alt="深入理解Java虚拟机" loading="lazy" decoding="async">
+                <span class="format-badge">PDF</span>
+            </div>
+            <div class="ebook-info">
+                <h3>深入理解Java虚拟机</h3>
+                <p class="author">周志明</p>
+                <div class="meta">
+                    <span class="rating">★ 4.9</span>
+                    <span class="sales">已售 1.8 万</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 79.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="算法与数据结构" data-price="55" data-title="数据结构与算法"
+                 data-format="PDF · EPUB" data-rating="4.8" data-sales="7400"
+                 data-desc="以 C 语言描述，系统讲解线性表、树、图与经典排序查找算法，配套大量习题与图示，适合作为数据结构课程教材。"
+                 data-excerpt="数据结构的本质，是研究数据之间关系以及如何高效地操作这些数据。本章从最简单的线性表开始……">
+            <div class="ebook-cover">
+                <img src="image/data.jpg" alt="数据结构与算法" loading="lazy" decoding="async">
+                <span class="format-badge">PDF · EPUB</span>
+            </div>
+            <div class="ebook-info">
+                <h3>数据结构与算法</h3>
+                <p class="author">严蔚敏</p>
+                <div class="meta">
+                    <span class="rating">★ 4.8</span>
+                    <span class="sales">已售 7400</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 55.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="算法与数据结构" data-price="89" data-title="算法导论"
+                 data-format="PDF" data-rating="4.9" data-sales="1.1 万"
+                 data-desc="算法领域的权威教材，覆盖排序、图算法、动态规划、NP 完全性等核心主题，数学推导严谨，兼顾理论与工程实践。"
+                 data-excerpt="算法是计算机科学的灵魂。本书将用严谨的数学语言，带你理解每一个算法为什么正确、为什么高效……">
+            <div class="ebook-cover">
+                <img src="image/data.jpg" alt="算法导论" loading="lazy" decoding="async">
+                <span class="format-badge">PDF</span>
+            </div>
+            <div class="ebook-info">
+                <h3>算法导论</h3>
+                <p class="author">[美] 托马斯·科尔曼</p>
+                <div class="meta">
+                    <span class="rating">★ 4.9</span>
+                    <span class="sales">已售 1.1 万</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 89.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="计算机基础" data-price="99" data-title="深入理解计算机系统"
+                 data-format="PDF" data-rating="4.9" data-sales="1.6 万"
+                 data-desc="从程序员视角讲解计算机系统，涵盖数据表示、汇编、链接、异常控制流、虚拟内存与并发编程，是打通软硬件认知的经典教材。"
+                 data-excerpt="一个简单的 hello 程序，从源代码到屏幕上输出结果，要经历预处理、编译、汇编、链接、加载等一系列过程……">
+            <div class="ebook-cover">
+                <img src="image/data.jpg" alt="深入理解计算机系统" loading="lazy" decoding="async">
+                <span class="format-badge">PDF</span>
+            </div>
+            <div class="ebook-info">
+                <h3>深入理解计算机系统</h3>
+                <p class="author">[美] 兰德尔·E·布莱恩特</p>
+                <div class="meta">
+                    <span class="rating">★ 4.9</span>
+                    <span class="sales">已售 1.6 万</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 99.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="计算机基础" data-price="69" data-title="计算机网络：自顶向下方法"
+                 data-format="PDF · EPUB" data-rating="4.8" data-sales="8800"
+                 data-desc="以应用层为起点，自顶向下逐层讲解网络原理，结合大量真实协议与案例，让抽象的协议栈变得直观易懂。"
+                 data-excerpt="学习网络，最好的方式是从我们每天都在使用的应用开始。当你在浏览器输入一个网址，背后发生了什么……">
+            <div class="ebook-cover">
+                <img src="image/data.jpg" alt="计算机网络：自顶向下方法" loading="lazy" decoding="async">
+                <span class="format-badge">PDF · EPUB</span>
+            </div>
+            <div class="ebook-info">
+                <h3>计算机网络：自顶向下方法</h3>
+                <p class="author">[美] 詹姆斯·库罗斯</p>
+                <div class="meta">
+                    <span class="rating">★ 4.8</span>
+                    <span class="sales">已售 8800</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 69.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="数据库" data-price="65" data-title="MySQL技术内幕"
+                 data-format="PDF" data-rating="4.7" data-sales="6300"
+                 data-desc="深入 InnoDB 存储引擎内部，讲解事务、锁、索引与查询优化原理，帮助开发者写出真正高效可靠的 SQL。"
+                 data-excerpt="InnoDB 是 MySQL 最常用的存储引擎。理解它的索引结构与事务实现，是进行数据库性能优化的前提……">
+            <div class="ebook-cover">
+                <img src="image/data.jpg" alt="MySQL技术内幕" loading="lazy" decoding="async">
+                <span class="format-badge">PDF</span>
+            </div>
+            <div class="ebook-info">
+                <h3>MySQL技术内幕</h3>
+                <p class="author">姜承尧</p>
+                <div class="meta">
+                    <span class="rating">★ 4.7</span>
+                    <span class="sales">已售 6300</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 65.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="计算机基础" data-price="72" data-title="重构：改善既有代码的设计"
+                 data-format="PDF · EPUB" data-rating="4.8" data-sales="1.0 万"
+                 data-desc="软件工程领域的里程碑之作，系统总结了重构手法与代码坏味道，教会你如何在不改变外部行为的前提下持续改善代码质量。"
+                 data-excerpt="重构不是重写。它是在不改变代码外部行为的前提下，一步步改善其内部结构的过程……">
+            <div class="ebook-cover">
+                <img src="image/java.jpg" alt="重构：改善既有代码的设计" loading="lazy" decoding="async">
+                <span class="format-badge">PDF · EPUB</span>
+            </div>
+            <div class="ebook-info">
+                <h3>重构：改善既有代码的设计</h3>
+                <p class="author">[美] 马丁·福勒</p>
+                <div class="meta">
+                    <span class="rating">★ 4.8</span>
+                    <span class="sales">已售 1.0 万</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 72.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="人工智能" data-price="66" data-title="动手学深度学习"
+                 data-format="PDF · EPUB" data-rating="4.9" data-sales="1.4 万"
+                 data-desc="理论与实践并重的深度学习教材，从线性回归讲到注意力机制与预训练模型，每个概念都配有可运行的代码示例。"
+                 data-excerpt="深度学习的入门门槛，往往不在概念本身，而在于如何把数学公式变成能跑起来的代码……">
+            <div class="ebook-cover">
+                <img src="image/java.jpg" alt="动手学深度学习" loading="lazy" decoding="async">
+                <span class="format-badge">PDF · EPUB</span>
+            </div>
+            <div class="ebook-info">
+                <h3>动手学深度学习</h3>
+                <p class="author">李沐 等</p>
+                <div class="meta">
+                    <span class="rating">★ 4.9</span>
+                    <span class="sales">已售 1.4 万</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 66.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="ebook-card"
+                 data-cate="人工智能" data-price="58" data-title="机器学习基础"
+                 data-format="PDF" data-rating="4.6" data-sales="5200"
+                 data-desc="介绍机器学习的基本概念、经典算法与必要数学推导，语言平实、脉络清晰，适合作为入门读物或高校教材。"
+                 data-excerpt="机器学习的核心，是让程序从数据中自动发现规律。本章先从一个最简单的分类问题开始……">
+            <div class="ebook-cover">
+                <img src="image/data.jpg" alt="机器学习基础" loading="lazy" decoding="async">
+                <span class="format-badge">PDF</span>
+            </div>
+            <div class="ebook-info">
+                <h3>机器学习基础</h3>
+                <p class="author">周志华</p>
+                <div class="meta">
+                    <span class="rating">★ 4.6</span>
+                    <span class="sales">已售 5200</span>
+                </div>
+                <div class="ebook-foot">
+                    <span class="price">¥ 58.00</span>
+                    <div class="ebook-actions">
+                        <button class="btn-preview" type="button">试读</button>
+                        <button class="btn-buy" type="button">购买</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- 分页 -->
+    <div class="pagination" id="pagination"></div>
+
+</main>
+
+<!-- 5. 底部服务保障 -->
+<section class="footer-services">
+    <div class="container">
+        <div class="service-item">
+            <h4>购物指南</h4>
+            <p>
+                <a href="#">购物流程</a><br>
+                <a href="#">会员介绍</a><br>
+                <a href="#">联系客服</a>
+            </p>
+        </div>
+        <div class="service-item">
+            <h4>配送方式</h4>
+            <p>
+                <a href="#">电子书即买即读</a><br>
+                <a href="#">多端同步阅读</a>
+            </p>
+        </div>
+        <div class="service-item">
+            <h4>支付方式</h4>
+            <p>
+                <a href="#">在线支付</a><br>
+                <a href="#">余额支付</a>
+            </p>
+        </div>
+        <div class="service-item">
+            <h4>售后服务</h4>
+            <p>
+                <a href="#">售后政策</a><br>
+                <a href="#">价格保护</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 6. 版权信息 -->
+<footer class="footer-copyright">
+    <div class="container">
+        <p>Copyright © 2020-2026 叮叮书店 版权所有 | 京ICP证000001号 音像制品经营许可证</p>
+        <p>通讯地址：清华大学学研大厦A座　电话：(010) 00000000　网管信箱：netadmin@tup.tsinghua.edu.cn</p>
+    </div>
+</footer>
+
+<!-- 试读弹窗 -->
+<div class="modal" id="previewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-mask" data-close="1"></div>
+    <div class="modal-panel">
+        <button class="modal-close" type="button" aria-label="关闭" data-close="1">×</button>
+        <div class="modal-cover">
+            <img id="modalCover" src="image/image2.jpg" alt="电子书封面">
+        </div>
+        <div class="modal-info">
+            <h3 id="modalTitle">书名</h3>
+            <p class="modal-sub" id="modalSub"></p>
+            <div class="modal-desc" id="modalDesc"></div>
+            <div class="modal-excerpt">
+                <h4>试读片段</h4>
+                <p id="modalExcerpt"></p>
+            </div>
+            <div class="modal-actions">
+                <span class="modal-price" id="modalPrice">¥ 0.00</span>
+                <button class="btn-primary" type="button" id="modalBuy">立即购买</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="backTop" role="button" tabindex="0" aria-label="返回顶部">↑</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    'use strict';
+
+    /* =========================================================
+       元素引用
+       ========================================================= */
+    const grid        = document.getElementById('ebookGrid');
+    const pagination  = document.getElementById('pagination');
+    const resultCount = document.getElementById('resultCount');
+    const filterChips = document.getElementById('filterChips');
+    const sortBar     = document.getElementById('sortBar');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn   = document.getElementById('searchButton');
+    const kwSep       = document.getElementById('kwSep');
+    const kwCrumb     = document.getElementById('kwCrumb');
+    const toast       = document.getElementById('toast');
+    const cartBadge   = document.getElementById('cartBadge');
+    const backTop     = document.getElementById('backTop');
+
+    const modal       = document.getElementById('previewModal');
+    const modalCover  = document.getElementById('modalCover');
+    const modalTitle  = document.getElementById('modalTitle');
+    const modalSub    = document.getElementById('modalSub');
+    const modalDesc   = document.getElementById('modalDesc');
+    const modalExcerpt= document.getElementById('modalExcerpt');
+    const modalPrice  = document.getElementById('modalPrice');
+    const modalBuy    = document.getElementById('modalBuy');
+
+    // 缓存所有卡片，并记录原始顺序
+    const allBooks = Array.from(grid.querySelectorAll('.ebook-card'));
+    allBooks.forEach((book, i) => book.dataset.index = i);
+
+    /* =========================================================
+       状态
+       ========================================================= */
+    const state = {
+        cate: '全部电子书',
+        keyword: '',
+        sort: 'default',
+        page: 1,
+        perPage: 8
+    };
+
+    let currentBook = null;   // 当前试读的电子书
+
+    /* =========================================================
+       1. 筛选 + 排序
+       ========================================================= */
+    function getFilteredBooks() {
+        const kw = state.keyword.trim().toLowerCase();
+
+        let list = allBooks.filter(book => {
+            if (state.cate !== '全部电子书' && book.dataset.cate !== state.cate) {
+                return false;
+            }
+            if (kw && !book.dataset.title.toLowerCase().includes(kw)) {
+                return false;
+            }
+            return true;
+        });
+
+        if (state.sort === 'price-asc') {
+            list.sort((a, b) => +a.dataset.price - +b.dataset.price);
+        } else if (state.sort === 'price-desc') {
+            list.sort((a, b) => +b.dataset.price - +a.dataset.price);
+        } else {
+            list.sort((a, b) => +a.dataset.index - +b.dataset.index);
+        }
+
+        return list;
+    }
+
+    /* =========================================================
+       2. 渲染列表
+       ========================================================= */
+    function render() {
+        const list = getFilteredBooks();
+        resultCount.textContent = list.length;
+
+        const totalPages = Math.max(1, Math.ceil(list.length / state.perPage));
+        if (state.page > totalPages) state.page = totalPages;
+
+        const start = (state.page - 1) * state.perPage;
+        const pageList = list.slice(start, start + state.perPage);
+
+        allBooks.forEach(b => b.classList.add('hidden'));
+        pageList.forEach(b => b.classList.remove('hidden'));
+
+        // 空状态
+        let empty = grid.querySelector('.empty-tip');
+        if (list.length === 0) {
+            if (!empty) {
+                empty = document.createElement('div');
+                empty.className = 'empty-tip';
+                empty.innerHTML = '<span class="big">📖</span>没有找到符合条件的电子书，换个条件试试～';
+                grid.appendChild(empty);
+            }
+            empty.classList.remove('hidden');
+        } else if (empty) {
+            empty.classList.add('hidden');
+        }
+
+        renderPagination(totalPages);
+    }
+
+    /* =========================================================
+       3. 渲染分页
+       ========================================================= */
+    function renderPagination(totalPages) {
+        pagination.innerHTML = '';
+
+        if (totalPages <= 1) return;
+
+        const prev = document.createElement('a');
+        prev.textContent = '上一页';
+        if (state.page === 1) prev.classList.add('disabled');
+        prev.addEventListener('click', () => {
+            if (state.page > 1) {
+                state.page--;
+                render();
+                scrollToToolbar();
+            }
+        });
+        pagination.appendChild(prev);
+
+        for (let i = 1; i <= totalPages; i++) {
+            const a = document.createElement('a');
+            a.textContent = i;
+            if (i === state.page) a.classList.add('active');
+            a.addEventListener('click', () => {
+                state.page = i;
+                render();
+                scrollToToolbar();
+            });
+            pagination.appendChild(a);
+        }
+
+        const next = document.createElement('a');
+        next.textContent = '下一页';
+        if (state.page === totalPages) next.classList.add('disabled');
+        next.addEventListener('click', () => {
+            if (state.page < totalPages) {
+                state.page++;
+                render();
+                scrollToToolbar();
+            }
+        });
+        pagination.appendChild(next);
+    }
+
+    function scrollToToolbar() {
+        const top = document.querySelector('.toolbar').offsetTop - 70;
+        window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    /* =========================================================
+       4. 分类点击
+       ========================================================= */
+    filterChips.addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+
+        filterChips.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+
+        state.cate = btn.dataset.cate;
+        state.page = 1;
+        render();
+    });
+
+    /* =========================================================
+       5. 排序点击
+       ========================================================= */
+    sortBar.addEventListener('click', e => {
+        const a = e.target.closest('a');
+        if (!a) return;
+        e.preventDefault();
+
+        sortBar.querySelectorAll('a').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+
+        state.sort = a.dataset.sort;
+        state.page = 1;
+        render();
+    });
+
+    /* =========================================================
+       6. 搜索（就地筛选）
+       ========================================================= */
+    function doSearch() {
+        const kw = searchInput.value.trim();
+        state.keyword = kw;
+        state.page = 1;
+
+        if (kw) {
+            kwSep.classList.remove('hidden');
+            kwCrumb.classList.remove('hidden');
+            kwCrumb.textContent = '“' + kw + '”';
+        } else {
+            kwSep.classList.add('hidden');
+            kwCrumb.classList.add('hidden');
+        }
+
+        render();
+    }
+
+    searchBtn.addEventListener('click', doSearch);
+    searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            doSearch();
+        }
+    });
+
+    /* =========================================================
+       7. 购物车
+       ========================================================= */
+    function updateCartBadge() {
+        if (!cartBadge) return;
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const total = cart.reduce((s, it) => s + (it.qty || 1), 0);
+        cartBadge.textContent = total > 0 ? total : '';
+    }
+
+    function addToCart(title, price) {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const exist = cart.find(item => item.title === title);
+        if (exist) {
+            exist.qty = (exist.qty || 1) + 1;
+        } else {
+            cart.push({ title, price, qty: 1, type: 'ebook' });
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        updateCartBadge();
+        showToast('✔ 已加入购物车：' + title);
+    }
+
+    /* =========================================================
+       8. toast
+       ========================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    /* =========================================================
+       9. 试读弹窗
+       ========================================================= */
+    function openPreview(card) {
+        currentBook = {
+            title:   card.dataset.title,
+            price:   +card.dataset.price,
+            cate:    card.dataset.cate,
+            format:  card.dataset.format,
+            rating:  card.dataset.rating,
+            sales:   card.dataset.sales,
+            desc:    card.dataset.desc,
+            excerpt: card.dataset.excerpt,
+            img:     card.querySelector('img').getAttribute('src')
+        };
+
+        modalCover.src = currentBook.img;
+        modalCover.alt = currentBook.title;
+        modalTitle.textContent = currentBook.title;
+        modalSub.innerHTML =
+            '<span class="tag">' + currentBook.format + '</span>' +
+            '★ ' + currentBook.rating + ' · 已售 ' + currentBook.sales;
+        modalDesc.textContent = currentBook.desc;
+        modalExcerpt.textContent = currentBook.excerpt;
+        modalPrice.textContent = '¥ ' + currentBook.price.toFixed(2);
+
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+        modal.classList.remove('show');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+        currentBook = null;
+    }
+
+    modal.addEventListener('click', e => {
+        if (e.target.dataset.close === '1') closeModal();
+    });
+
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+    });
+
+    modalBuy.addEventListener('click', () => {
+        if (!currentBook) return;
+        addToCart(currentBook.title, currentBook.price);
+        closeModal();
+    });
+
+    /* =========================================================
+       10. 卡片按钮事件委托
+       ========================================================= */
+    grid.addEventListener('click', e => {
+        const card = e.target.closest('.ebook-card');
+        if (!card) return;
+
+        // 试读
+        if (e.target.classList.contains('btn-preview')) {
+            openPreview(card);
+            return;
+        }
+
+        // 购买
+        if (e.target.classList.contains('btn-buy')) {
+            addToCart(card.dataset.title, +card.dataset.price);
+        }
+    });
+
+    /* =========================================================
+       11. 返回顶部
+       ========================================================= */
+    function toggleBackTop() {
+        backTop.classList.toggle('show', window.pageYOffset > 300);
+    }
+
+    window.addEventListener('scroll', toggleBackTop, { passive: true });
+    toggleBackTop();
+
+    backTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    backTop.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+
+    /* =========================================================
+       初始化
+       ========================================================= */
+    updateCartBadge();
+
+    // 支持从首页跳转 ebook.html?kw=关键词
+    const params = new URLSearchParams(location.search);
+    const initKw = (params.get('kw') || '').trim();
+
+    if (initKw) {
+        searchInput.value = initKw;
+        doSearch();
+    } else {
+        render();
+    }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>注册 · 叮叮书店</title>
+<meta name="keywords" content="叮叮书店,用户注册,网上书店">
+<meta name="description" content="注册叮叮书店账号，享满100减50，50万图书任选">
+<link rel="icon" href="image/image2.jpg" type="image/jpg">
+
+<style>
+/* ================= 设计令牌（与 index.html / login.html 完全一致） ================= */
+:root {
+    --brand:        #ff6b35;
+    --brand-dark:   #e85a28;
+    --brand-soft:   #fff3ee;
+    --ink:          #1f2d3d;
+    --ink-2:        #54657a;
+    --ink-3:        #93a1b0;
+    --line:         #e8ebf0;
+    --bg:           #f5f6f8;
+
+    --r-s: 6px;
+    --r-m: 10px;
+    --r-l: 16px;
+
+    --sh-1: 0 1px 2px rgba(31,45,61,.06);
+    --sh-2: 0 6px 18px rgba(31,45,61,.08);
+    --sh-brand: 0 10px 24px rgba(255,107,53,.18);
+
+    --ease: .22s cubic-bezier(.4,0,.2,1);
+}
+
+/* ================= 基础重置 ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--ink-2);
+    background-color: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--ease);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    border: none;
+}
+
+ul, li {
+    list-style: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+::selection {
+    background-color: var(--brand);
+    color: #fff;
+}
+
+.container {
+    width: 100%;
+    max-width: 1232px;
+    margin-inline: auto;
+    padding-inline: 16px;
+}
+
+/* ================= 1. 顶部广告条 ================= */
+.top-advert {
+    background: linear-gradient(90deg, #fff1ea, #ffe4d8 50%, #fff1ea);
+    color: var(--brand-dark);
+    text-align: center;
+    padding: 9px 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ================= 2. 头部 ================= */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+}
+
+.logo-box img {
+    height: 46px;
+    width: 46px;
+    object-fit: cover;
+    border-radius: var(--r-m);
+    box-shadow: var(--sh-1);
+}
+
+.logo-text {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* 搜索框 */
+.search-box {
+    flex: 1;
+    max-width: 560px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    height: 42px;
+    padding: 0 110px 0 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 21px;
+    background: #fafbfc;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+    outline: none;
+    transition: all var(--ease);
+}
+
+.search-box input::placeholder {
+    color: var(--ink-3);
+}
+
+.search-box input:focus {
+    border-color: var(--brand);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255,107,53,.12);
+}
+
+.search-box button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 92px;
+    height: 34px;
+    background-color: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 17px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color var(--ease), box-shadow var(--ease);
+}
+
+.search-box button:hover {
+    background-color: var(--brand-dark);
+    box-shadow: var(--sh-brand);
+}
+
+.search-box button:active {
+    transform: scale(.95);
+    box-shadow: none;
+}
+
+.search-box:focus-within button {
+    background-color: var(--brand-dark);
+    box-shadow: var(--sh-brand);
+}
+
+/* 购物车 */
+.header-right {
+    margin-left: auto;
+    flex: none;
+    font-size: 14px;
+}
+
+.cart-icon {
+    position: relative;
+    display: inline-block;
+    padding-left: 26px;
+    line-height: 26px;
+    color: var(--ink);
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%231f2d3d"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>') no-repeat left center;
+    background-size: 20px;
+    transition: color var(--ease);
+}
+
+.cart-icon:hover {
+    color: var(--brand);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    left: 16px;
+    min-width: 16px;
+    padding: 0 5px;
+    background-color: var(--brand);
+    color: #fff;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.cart-icon:hover .cart-badge {
+    background-color: var(--brand-dark);
+    animation: badge-pop .42s ease;
+}
+
+@keyframes badge-pop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+
+.cart-badge:empty {
+    display: none;
+}
+
+/* ================= 3. 导航栏 ================= */
+.nav-bar {
+    background-color: var(--ink);
+    height: 44px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-list {
+    display: flex;
+}
+
+.nav-list a {
+    position: relative;
+    display: block;
+    padding: 0 26px;
+    line-height: 44px;
+    font-size: 15px;
+    color: #c9d4e0;
+    transition: color var(--ease);
+}
+
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--brand);
+    transform: translateX(-50%);
+    transition: width var(--ease);
+}
+
+.nav-list a:hover {
+    color: #fff;
+}
+
+.nav-list a:hover::after,
+.nav-list a.active::after {
+    width: 60%;
+}
+
+.nav-list a.active {
+    color: #fff;
+}
+
+/* ================= 4. 注册主体 ================= */
+.register-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-block: 40px 60px;
+}
+
+.register-wrap {
+    display: flex;
+    width: 100%;
+    max-width: 920px;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-l);
+    box-shadow: var(--sh-2);
+    overflow: hidden;
+}
+
+/* --- 左侧品牌区 --- */
+.register-side {
+    position: relative;
+    flex: none;
+    width: 340px;
+    padding: 44px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(160deg, #2c3e50, #1f2d3d 60%, #16212b);
+}
+
+.register-side::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    bottom: -80px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,53,.55), transparent 70%);
+}
+
+.side-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,.65);
+}
+
+.register-side h2 {
+    font-size: 24px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.register-side p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: rgba(255,255,255,.72);
+}
+
+.side-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.side-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,.82);
+}
+
+.side-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-radius: 50%;
+    background: var(--brand);
+}
+
+/* --- 右侧表单区 --- */
+.register-card {
+    flex: 1;
+    min-width: 0;
+    padding: 44px 46px 40px;
+}
+
+.register-card h1 {
+    font-size: clamp(20px, 2.2vw, 24px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--ink);
+}
+
+.register-sub {
+    margin: 8px 0 26px;
+    font-size: 13px;
+    color: var(--ink-3);
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    transition: color var(--ease);
+}
+
+.field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--r-m);
+    background: #fafbfc;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: all var(--ease);
+}
+
+.field input::placeholder {
+    color: var(--ink-3);
+}
+
+.field input:hover {
+    border-color: #d7dde5;
+}
+
+.field input:focus {
+    border-color: var(--brand);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255,107,53,.12);
+}
+
+.field:focus-within .field-label {
+    color: var(--brand);
+}
+
+/* 校验状态：错误 / 通过 */
+.field.is-error input {
+    border-color: #e5484d;
+    background: #fff;
+}
+
+.field.is-error input:focus {
+    box-shadow: 0 0 0 3px rgba(229,72,77,.12);
+}
+
+.field.is-ok input {
+    border-color: #2f9e63;
+}
+
+.field-hint {
+    display: block;
+    min-height: 18px;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-3);
+}
+
+.field.is-error .field-hint {
+    color: #e5484d;
+}
+
+.field.is-ok .field-hint {
+    color: #2f9e63;
+}
+
+/* 协议勾选 */
+.agree {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 4px 0 22px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink-2);
+    cursor: pointer;
+    user-select: none;
+}
+
+.agree input[type="checkbox"] {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    margin-top: 3px;
+    accent-color: var(--brand);
+    cursor: pointer;
+}
+
+.agree a {
+    color: var(--brand);
+}
+
+.agree a:hover {
+    color: var(--brand-dark);
+    text-decoration: underline;
+}
+
+.agree.is-error {
+    color: #e5484d;
+}
+
+.agree.is-error a {
+    color: #e5484d;
+}
+
+.btn-submit {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 23px;
+    background-color: var(--brand);
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    cursor: pointer;
+    transition: background-color var(--ease), box-shadow var(--ease), transform var(--ease);
+}
+
+.btn-submit:hover {
+    background-color: var(--brand-dark);
+    box-shadow: var(--sh-brand);
+}
+
+.btn-submit:active {
+    transform: scale(.98);
+    box-shadow: none;
+}
+
+.register-foot {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-3);
+}
+
+.register-foot a {
+    color: var(--brand);
+    font-weight: 600;
+}
+
+.register-foot a:hover {
+    color: var(--brand-dark);
+    text-decoration: underline;
+}
+
+/* ================= 5. 底部服务保障 ================= */
+.footer-services {
+    background-color: #fff;
+    padding: 32px 0;
+    margin-top: 20px;
+}
+
+.footer-services .container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.service-item {
+    text-align: center;
+}
+
+.service-item h4 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.service-item h4::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 20px;
+    height: 2px;
+    margin-left: -10px;
+    border-radius: 2px;
+    background: var(--brand);
+}
+
+.service-item p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--ink-3);
+}
+
+.service-item a:hover {
+    color: var(--brand);
+}
+
+@media (min-width: 761px) {
+    .footer-services .service-item:not(:last-child) {
+        border-right: 1px dashed var(--line);
+    }
+}
+
+/* ================= 6. 页脚版权 ================= */
+.footer-copyright {
+    background-color: #16212b;
+    padding: 22px 0;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #8899a6;
+}
+
+/* ================= 响应式 ================= */
+@media (max-width: 900px) {
+    .register-wrap {
+        flex-direction: column;
+    }
+
+    .register-side {
+        width: 100%;
+        padding: 26px 24px;
+        justify-content: flex-start;
+    }
+
+    .register-side h2 {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    .side-list {
+        display: none;
+    }
+
+    .register-card {
+        padding: 30px 24px 34px;
+    }
+}
+
+@media (max-width: 760px) {
+    .header .container {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .search-box {
+        order: 3;
+        width: 100%;
+        max-width: none;
+    }
+
+    .header-right {
+        margin-left: auto;
+    }
+
+    .nav-list {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .nav-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-list a {
+        padding: 0 14px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .register-main {
+        padding-block: 20px 40px;
+    }
+
+    .footer-services .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 0;
+    }
+}
+
+/* 尊重系统「减少动效」 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. 顶部广告 -->
+<div class="top-advert">
+    万物更新 希望重启 · 满100减50 · 50万图书任选
+</div>
+
+<!-- 2. 头部 -->
+<header class="header">
+    <div class="container">
+        <a href="index.html" class="logo-box">
+            <img src="image/image2.jpg" alt="叮叮书店">
+            <span class="logo-text">叮叮书店</span>
+        </a>
+
+        <div class="search-box">
+            <input type="text" placeholder="搜索书名 / 作者 / ISBN" id="searchInput" autocomplete="off">
+            <button id="searchButton">搜索</button>
+        </div>
+
+        <div class="header-right">
+            <a href="shopping.html" class="cart-icon">
+                购物车
+                <span class="cart-badge">2</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- 3. 导航栏 -->
+<nav class="nav-bar">
+    <div class="container">
+        <ul class="nav-list">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="book.html">图书分类</a></li>
+            <li><a href="#">电子书</a></li>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="contact.html">客户服务</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- 4. 注册主体 -->
+<main class="container register-main">
+    <div class="register-wrap">
+
+        <!-- 左侧品牌区 -->
+        <aside class="register-side">
+            <span class="side-brand">📚 DINGDING BOOKS</span>
+            <h2>加入叮叮书店</h2>
+            <p>注册即可领取新人优惠券，同步购物车、订单与收藏，开启你的技术阅读之旅。</p>
+            <ul class="side-list">
+                <li>新人专享 · 首单立减 20 元</li>
+                <li>50 万种 IT 图书 · 满 100 减 50</li>
+                <li>正版保障 · 七天无理由退换</li>
+            </ul>
+        </aside>
+
+        <!-- 右侧表单区 -->
+        <div class="register-card">
+            <h1>创建账号</h1>
+            <p class="register-sub">仅需 1 分钟，即可开始选购图书</p>
+
+            <form action="register.html" method="post" class="register-form" novalidate>
+                <div class="field" id="fieldUser">
+                    <label class="field-label" for="username">用户名</label>
+                    <input type="text" id="username" name="username"
+                           placeholder="4-16 位字母、数字或下划线"
+                           autocomplete="username" required>
+                    <span class="field-hint"></span>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="phone">手机号 / 邮箱</label>
+                    <input type="text" id="phone" name="phone"
+                           placeholder="用于找回密码与接收通知"
+                           autocomplete="email">
+                </div>
+
+                <div class="field" id="fieldPwd">
+                    <label class="field-label" for="password">密码</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="至少 6 位，建议字母 + 数字组合"
+                           autocomplete="new-password" required>
+                    <span class="field-hint"></span>
+                </div>
+
+                <div class="field" id="fieldConfirm">
+                    <label class="field-label" for="confirm_password">确认密码</label>
+                    <input type="password" id="confirm_password" name="confirm_password"
+                           placeholder="请再次输入上面的密码"
+                           autocomplete="new-password" required>
+                    <span class="field-hint"></span>
+                </div>
+
+                <label class="agree" id="agreeBox">
+                    <input type="checkbox" id="agree" name="agree" value="1">
+                    <span>我已阅读并同意
+                        <a href="#">《叮叮书店用户协议》</a>与
+                        <a href="#">《隐私政策》</a>
+                    </span>
+                </label>
+
+                <button type="submit" class="btn-submit">注 册</button>
+            </form>
+
+            <p class="register-foot">
+                已有账号？<a href="login.html">立即登录</a>
+            </p>
+        </div>
+
+    </div>
+</main>
+
+<!-- 5. 底部服务保障 -->
+<section class="footer-services">
+    <div class="container">
+        <div class="service-item">
+            <h4>购物指南</h4>
+            <p>
+                <a href="#">购物流程</a><br>
+                <a href="#">会员介绍</a><br>
+                <a href="#">联系客服</a>
+            </p>
+        </div>
+        <div class="service-item">
+            <h4>配送方式</h4>
+            <p>
+                <a href="#">上门自提</a><br>
+                <a href="#">限时达</a>
+            </p>
+        </div>
+        <div class="service-item">
+            <h4>支付方式</h4>
+            <p>
+                <a href="#">货到付款</a><br>
+                <a href="#">在线支付</a>
+            </p>
+        </div>
+        <div class="service-item">
+            <h4>售后服务</h4>
+            <p>
+                <a href="#">售后政策</a><br>
+                <a href="#">价格保护</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 6. 版权信息 -->
+<footer class="footer-copyright">
+    <div class="container">
+        <p>Copyright © 2020-2026 叮叮书店 版权所有 | 京ICP证000001号 音像制品经营许可证</p>
+        <p>通讯地址：清华大学学研大厦A座　电话：(010) 00000000　网管信箱：netadmin@tup.tsinghua.edu.cn</p>
+    </div>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    /* ================= 搜索（与首页逻辑一致） ================= */
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn   = document.getElementById('searchButton');
+
+    function goSearch() {
+        const kw = searchInput.value.trim();
+        window.location.href = kw
+            ? 'book.html?kw=' + encodeURIComponent(kw)
+            : 'book.html';
+    }
+
+    searchBtn.addEventListener('click', goSearch);
+
+    searchInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            goSearch();
+        }
+    });
+
+    /* ================= 注册表单校验 ================= */
+    const form      = document.querySelector('.register-form');
+    const fieldUser = document.getElementById('fieldUser');
+    const fieldPwd  = document.getElementById('fieldPwd');
+    const fieldCon  = document.getElementById('fieldConfirm');
+    const agreeBox  = document.getElementById('agreeBox');
+
+    const username = document.getElementById('username');
+    const password = document.getElementById('password');
+    const confirm  = document.getElementById('confirm_password');
+    const agree    = document.getElementById('agree');
+
+    const RE_USER = /^[\w]{4,16}$/;   // 字母、数字、下划线，4-16 位
+
+    function setState(field, state, msg) {
+        field.classList.remove('is-error', 'is-ok');
+        if (state) field.classList.add(state);
+        const hint = field.querySelector('.field-hint');
+        if (hint) hint.textContent = msg || '';
+    }
+
+    function checkUser() {
+        const v = username.value.trim();
+        if (!v) {
+            setState(fieldUser, '', '');
+            return false;
+        }
+        if (!RE_USER.test(v)) {
+            setState(fieldUser, 'is-error', '用户名需为 4-16 位字母、数字或下划线');
+            return false;
+        }
+        setState(fieldUser, 'is-ok', '该用户名可以使用');
+        return true;
+    }
+
+    function checkPwd() {
+        const v = password.value;
+        if (!v) {
+            setState(fieldPwd, '', '');
+            return false;
+        }
+        if (v.length < 6) {
+            setState(fieldPwd, 'is-error', '密码长度至少 6 位');
+            return false;
+        }
+        setState(fieldPwd, 'is-ok', '密码强度合格');
+        return true;
+    }
+
+    function checkConfirm() {
+        const v = confirm.value;
+        if (!v) {
+            setState(fieldCon, '', '');
+            return false;
+        }
+        if (v !== password.value) {
+            setState(fieldCon, 'is-error', '两次输入的密码不一致');
+            return false;
+        }
+        setState(fieldCon, 'is-ok', '两次密码一致');
+        return true;
+    }
+
+    username.addEventListener('input', checkUser);
+    username.addEventListener('blur', checkUser);
+
+    password.addEventListener('input', function () {
+        checkPwd();
+        // 密码变化时同步校验确认框
+        if (confirm.value) checkConfirm();
+    });
+    password.addEventListener('blur', checkPwd);
+
+    confirm.addEventListener('input', checkConfirm);
+    confirm.addEventListener('blur', checkConfirm);
+
+    agree.addEventListener('change', function () {
+        if (agree.checked) agreeBox.classList.remove('is-error');
+    });
+
+    /* ================= 提交校验 ================= */
+    form.addEventListener('submit', function (e) {
+        const okUser = checkUser();
+        const okPwd  = checkPwd();
+        const okCon  = checkConfirm();
+
+        let okAgree = agree.checked;
+        if (!okAgree) {
+            agreeBox.classList.add('is-error');
+        }
+
+        if (!okUser || !okPwd || !okCon || !okAgree) {
+            e.preventDefault();
+
+            // 定位到第一个出错的字段
+            if (!okUser)          username.focus();
+            else if (!okPwd)      password.focus();
+            else if (!okCon)      confirm.focus();
+            else                  agree.focus();
+            return;
+        }
+
+        // 通过校验后交由服务端处理
+    });
+})();
+</script>
+
+</body>
+</html>

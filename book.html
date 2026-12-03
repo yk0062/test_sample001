@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>图书 - 叮叮书店</title>
+<meta name="keywords" content="网上书店,计算机,前端技术">
+<meta name="description" content="叮叮书店图书列表页，销售信息技术及相关图书">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="image/image2.jpg" type="image/jpg">
+
+<style>
+/* ================= 设计令牌（与 index.html 完全一致） ================= */
+:root {
+    --brand:        #ff6b35;
+    --brand-dark:   #e85a28;
+    --brand-soft:   #fff3ee;
+    --ink:          #1f2d3d;
+    --ink-2:        #54657a;
+    --ink-3:        #93a1b0;
+    --line:         #e8ebf0;
+    --bg:           #f5f6f8;
+
+    --r-s: 6px;
+    --r-m: 10px;
+    --r-l: 16px;
+
+    --sh-1: 0 1px 2px rgba(31,45,61,.06);
+    --sh-2: 0 6px 18px rgba(31,45,61,.08);
+    --sh-brand: 0 10px 24px rgba(255,107,53,.18);
+
+    --ease: .22s cubic-bezier(.4,0,.2,1);
+}
+
+/* ================= 基础重置 ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--ink-2);
+    background-color: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color var(--ease);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    border: none;
+}
+
+ul, li {
+    list-style: none;
+}
+
+:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+::selection {
+    background-color: var(--brand);
+    color: #fff;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #eef1f5;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #c3cbd5;
+    border: 2px solid #eef1f5;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--brand);
+}
+
+.container {
+    width: 100%;
+    max-width: 1232px;
+    margin-inline: auto;
+    padding-inline: 16px;
+}
+
+/* ================= 1. 顶部广告条 ================= */
+.top-advert {
+    background: linear-gradient(90deg, #fff1ea, #ffe4d8 50%, #fff1ea);
+    color: var(--brand-dark);
+    text-align: center;
+    padding: 9px 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* ================= 2. 头部 ================= */
+.header {
+    background-color: #fff;
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+}
+
+.header .container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.logo-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+}
+
+.logo-box img {
+    height: 46px;
+    width: 46px;
+    object-fit: cover;
+    border-radius: var(--r-m);
+    box-shadow: var(--sh-1);
+}
+
+.logo-text {
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.search-box {
+    flex: 1;
+    max-width: 560px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    height: 42px;
+    padding: 0 110px 0 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 21px;
+    background: #fafbfc;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--ink);
+    outline: none;
+    transition: all var(--ease);
+}
+
+.search-box input::placeholder {
+    color: var(--ink-3);
+}
+
+.search-box input:focus {
+    border-color: var(--brand);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(255,107,53,.12);
+}
+
+.search-box button {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 92px;
+    height: 34px;
+    background-color: var(--brand);
+    color: #fff;
+    border: none;
+    border-radius: 17px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background-color var(--ease), box-shadow var(--ease);
+}
+
+.search-box button:hover {
+    background-color: var(--brand-dark);
+    box-shadow: var(--sh-brand);
+}
+
+.search-box button:active {
+    transform: scale(.95);
+    box-shadow: none;
+}
+
+.search-box:focus-within button {
+    background-color: var(--brand-dark);
+    box-shadow: var(--sh-brand);
+}
+
+.header-right {
+    margin-left: auto;
+    flex: none;
+    font-size: 14px;
+}
+
+.cart-icon {
+    position: relative;
+    display: inline-block;
+    padding-left: 26px;
+    line-height: 26px;
+    color: var(--ink);
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%231f2d3d"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>') no-repeat left center;
+    background-size: 20px;
+    transition: color var(--ease);
+}
+
+.cart-icon:hover {
+    color: var(--brand);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    left: 16px;
+    min-width: 16px;
+    padding: 0 5px;
+    background-color: var(--brand);
+    color: #fff;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.cart-icon:hover .cart-badge {
+    background-color: var(--brand-dark);
+    animation: badge-pop .42s ease;
+}
+
+@keyframes badge-pop {
+    0%   { transform: scale(1); }
+    45%  { transform: scale(1.35); }
+    100% { transform: scale(1); }
+}
+
+.cart-badge:empty {
+    display: none;
+}
+
+/* ================= 3. 导航栏 ================= */
+.nav-bar {
+    background-color: var(--ink);
+    height: 44px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-list {
+    display: flex;
+}
+
+.nav-list a {
+    position: relative;
+    display: block;
+    padding: 0 26px;
+    line-height: 44px;
+    font-size: 15px;
+    color: #c9d4e0;
+    transition: color var(--ease);
+}
+
+.nav-list a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--brand);
+    transform: translateX(-50%);
+    transition: width var(--ease);
+}
+
+.nav-list a:hover {
+    color: #fff;
+}
+
+.nav-list a:hover::after,
+.nav-list a.active::after {
+    width: 60%;
+}
+
+.nav-list a.active {
+    color: #fff;
+}
+
+/* ================= 4. 主体 ================= */
+.book-page {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+/* 面包屑 */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 4px 0 18px;
+    font-size: 13px;
+    color: var(--ink-3);
+}
+
+.breadcrumb a {
+    color: var(--ink-2);
+}
+
+.breadcrumb a:hover {
+    color: var(--brand);
+}
+
+.breadcrumb .sep {
+    margin: 0 8px;
+    color: #c3cbd5;
+}
+
+.breadcrumb .current {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* 两栏布局 */
+.book-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+/* --- 左侧分类 --- */
+.sidebar {
+    flex: none;
+    width: 210px;
+    position: sticky;
+    top: 64px;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-m);
+    box-shadow: var(--sh-1);
+    overflow: hidden;
+}
+
+.sidebar-title {
+    padding: 14px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+}
+
+.cate-list {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 0;
+}
+
+.cate-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 16px;
+    font-size: 13px;
+    color: var(--ink-2);
+    border-left: 3px solid transparent;
+    transition: all var(--ease);
+}
+
+.cate-list a .name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cate-list .count {
+    flex: none;
+    min-width: 22px;
+    padding: 0 6px;
+    font-size: 11px;
+    line-height: 17px;
+    text-align: center;
+    color: var(--ink-3);
+    background-color: #f1f3f6;
+    border-radius: 9px;
+    transition: all var(--ease);
+}
+
+.cate-list a:hover {
+    color: var(--brand);
+    background-color: var(--brand-soft);
+    border-left-color: var(--brand);
+}
+
+.cate-list a:hover .count {
+    color: var(--brand);
+    background-color: #ffe2d5;
+}
+
+.cate-list a.active {
+    color: var(--brand);
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--brand-soft), transparent);
+    border-left-color: var(--brand);
+}
+
+.cate-list a.active .count {
+    color: #fff;
+    background-color: var(--brand);
+}
+
+/* --- 右侧主区 --- */
+.book-main {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 工具栏 */
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-m);
+    box-shadow: var(--sh-1);
+}
+
+.result-count {
+    font-size: 13px;
+    color: var(--ink-3);
+}
+
+.result-count strong {
+    margin: 0 2px;
+    font-size: 16px;
+    color: var(--brand);
+}
+
+.sort {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sort a {
+    padding: 5px 14px;
+    font-size: 13px;
+    color: var(--ink-2);
+    background-color: #fafbfc;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    transition: all var(--ease);
+}
+
+.sort a:hover {
+    color: var(--brand);
+    border-color: var(--brand);
+}
+
+.sort a.active {
+    color: #fff;
+    background-color: var(--brand);
+    border-color: var(--brand);
+    font-weight: 600;
+}
+
+/* 图书网格 */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+    gap: clamp(12px, 2vw, 20px);
+}
+
+/* 图书卡片 */
+.book-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-m);
+    transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+}
+
+.thumb {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--r-s);
+    background: #fafbfc;
+    margin-bottom: 10px;
+}
+
+.thumb img {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    object-fit: contain;
+    transition: transform var(--ease);
+}
+
+.book-card h3 {
+    height: 40px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.book-card .author {
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: var(--ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+}
+
+.product-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.book-card .price {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--brand);
+    line-height: 1;
+    transition: transform var(--ease), color var(--ease);
+}
+
+.buy-btn {
+    position: relative;
+    flex: none;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--brand-soft);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff6b35"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px;
+    cursor: pointer;
+    transition: all var(--ease);
+}
+
+.buy-btn::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+}
+
+.buy-btn:active {
+    transform: scale(.85);
+    background-color: var(--brand-dark);
+}
+
+/* 空状态 */
+.empty-tip {
+    grid-column: 1 / -1;
+    padding: 70px 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--ink-3);
+    background-color: #fff;
+    border: 1px dashed var(--line);
+    border-radius: var(--r-m);
+}
+
+.empty-tip .big {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 36px;
+}
+
+/* 分页 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.pagination a {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    line-height: 36px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-2);
+    background-color: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    transition: all var(--ease);
+}
+
+.pagination a:hover {
+    color: var(--brand);
+    border-color: var(--brand);
+}
+
+.pagination a.active {
+    color: #fff;
+    background-color: var(--brand);
+    border-color: var(--brand);
+    font-weight: 600;
+}
+
+.pagination a.disabled {
+    color: #c3cbd5;
+    cursor: not-allowed;
+}
+
+.pagination a.disabled:hover {
+    color: #c3cbd5;
+    border-color: var(--line);
+}
+
+/* ================= 5. 底部服务保障 ================= */
+.footer-services {
+    background-color: #fff;
+    padding: 32px 0;
+    margin-top: 20px;
+}
+
+.footer-services .container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.service-item {
+    text-align: center;
+}
+
+.service-item h4 {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: var(--ink);
+}
+
+.service-item h4::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 20px;
+    height: 2px;
+    margin-left: -10px;
+    border-radius: 2px;
+    background: var(--brand);
+}
+
+.service-item p {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--ink-3);
+}
+
+.service-item a:hover {
+    color: var(--brand);
+}
+
+@media (min-width: 761px) {
+    .footer-services .service-item:not(:last-child) {
+        border-right: 1px dashed var(--line);
+    }
+}
+
+/* ================= 6. 页脚版权 ================= */
+.footer-copyright {
+    background-color: #16212b;
+    padding: 22px 0;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.9;
+    color: #8899a6;
+}
+
+/* ================= 返回顶部 ================= */
+#backTop {
+    position: fixed;
+    right: 24px;
+    bottom: 50px;
+    z-index: 999;
+    width: 46px;
+    height: 46px;
+    line-height: 46px;
+    text-align: center;
+    font-size: 18px;
+    color: var(--ink);
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: var(--sh-2);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all var(--ease);
+}
+
+#backTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backTop:hover {
+    background: var(--brand);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+#backTop:active {
+    transform: scale(.9);
+}
+
+/* ================= 加购提示 toast ================= */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 40px;
+    z-index: 999;
+    padding: 11px 26px;
+    font-size: 13px;
+    color: #fff;
+    background-color: var(--ink);
+    border-radius: 22px;
+    box-shadow: var(--sh-2);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(16px);
+    transition: all .3s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* 隐藏辅助 */
+.hidden {
+    display: none !important;
+}
+
+/* ================= 悬停动效（仅精确指针） ================= */
+@media (hover: hover) and (pointer: fine) {
+    .book-card:hover {
+        transform: translateY(-4px);
+        border-color: transparent;
+        box-shadow: var(--sh-2);
+    }
+
+    .book-card:hover .thumb img {
+        transform: scale(1.05);
+    }
+
+    .book-card:hover .price {
+        transform: scale(1.04);
+        color: var(--brand-dark);
+    }
+
+    .buy-btn:hover {
+        background-color: var(--brand);
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ffffff"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>');
+        box-shadow: var(--sh-brand);
+        transform: scale(1.08);
+    }
+}
+
+/* ================= 响应式 ================= */
+@media (max-width: 900px) {
+    .book-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        display: flex;
+        align-items: stretch;
+    }
+
+    .sidebar-title {
+        display: flex;
+        align-items: center;
+        flex: none;
+        padding: 0 14px;
+        font-size: 14px;
+        white-space: nowrap;
+        border-bottom: none;
+        border-right: 1px solid var(--line);
+    }
+
+    .cate-list {
+        flex: 1;
+        min-width: 0;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .cate-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .cate-list a {
+        flex: none;
+        gap: 6px;
+        padding: 6px 14px;
+        border-left: none;
+        border-radius: 16px;
+        background: #f5f6f8;
+        white-space: nowrap;
+    }
+
+    .cate-list a:hover,
+    .cate-list a.active {
+        border-left-color: transparent;
+    }
+
+    .cate-list a.active {
+        color: #fff;
+        background: var(--brand);
+    }
+
+    .cate-list a.active .count {
+        color: var(--brand);
+        background: #fff;
+    }
+}
+
+@media (max-width: 760px) {
+    .header .container {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    .search-box {
+        order: 3;
+        width: 100%;
+        max-width: none;
+    }
+
+    .header-right {
+        margin-left: auto;
+    }
+
+    .nav-list {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .nav-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-list a {
+        padding: 0 14px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .toolbar {
+        padding: 10px 12px;
+    }
+
+    .book-grid {
+        gap: 12px;
+    }
+
+    .book-card {
+        padding: 10px;
+    }
+
+    .book-card h3 {
+        font-size: 13px;
+        height: 38px;
+        line-height: 19px;
+    }
+
+    .book-card .price {
+        font-size: 16px;
+    }
+
+    .footer-services .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 0;
+    }
+}
+
+/* 尊重系统「减少动效」 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- 1. 顶部广告 -->
+<div class="top-advert">
+    万物更新 希望重启 · 满100减50 · 50万图书任选
+</div>
+
+<!-- 2. 头部 -->
+<header class="header">
+    <div class="container">
+        <a href="index.html" class="logo-box">
+            <img src="image/image2.jpg" alt="叮叮书店">
+            <span class="logo-text">叮叮书店</span>
+        </a>
+
+        <div class="search-box">
+            <input type="text" placeholder="搜索书名 / 作者 / ISBN" id="searchInput" autocomplete="off">
+            <button id="searchButton">搜索</button>
+        </div>
+
+        <div class="header-right">
+            <a href="shopping.html" class="cart-icon">
+                购物车
+                <span class="cart-badge" id="cartBadge"></span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- 3. 导航栏 -->
+<nav class="nav-bar">
+    <div class="container">
+        <ul class="nav-list">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="book.html" class="active">图书分类</a></li>
+            <li><a href="#">电子书</a></li>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="contact.html">客户服务</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- 4. 主体 -->
+<main class="container book-page">
+
+    <!-- 面包屑 -->
+    <div class="breadcrumb">
+        <a href="index.html">首页</a>
+        <span class="sep">&gt;</span>
+        <a href="book.html">图书分类</a>
+        <span class="sep hidden" id="kwSep">&gt;</span>
+        <span class="current hidden" id="kwCrumb"></span>
+    </div>
+
+    <div class="book-layout">
+
+        <!-- 左侧分类 -->
+        <aside class="sidebar">
+            <h2 class="sidebar-title">📚 图书分类</h2>
+            <ul class="cate-list" id="cateList">
+                <li><a href="#" data-cate="全部图书" class="active"><span class="name">全部图书</span><span class="count"></span></a></li>
+                <li><a href="#" data-cate="前端开发"><span class="name">前端开发</span><span class="count"></span></a></li>
+                <li><a href="#" data-cate="后端开发"><span class="name">后端开发</span><span class="count"></span></a></li>
+                <li><a href="#" data-cate="数据库"><span class="name">数据库</span><span class="count"></span></a></li>
+                <li><a href="#" data-cate="算法与数据结构"><span class="name">算法与数据结构</span><span class="count"></span></a></li>
+                <li><a href="#" data-cate="人工智能"><span class="name">人工智能</span><span class="count"></span></a></li>
+                <li><a href="#" data-cate="计算机基础"><span class="name">计算机基础</span><span class="count"></span></a></li>
+            </ul>
+        </aside>
+
+        <!-- 右侧图书区 -->
+        <section class="book-main">
+
+            <!-- 工具栏 -->
+            <div class="toolbar">
+                <span class="result-count">共 <strong id="resultCount">0</strong> 本图书</span>
+                <div class="sort" id="sortBar">
+                    <a href="#" data-sort="default" class="active">默认排序</a>
+                    <a href="#" data-sort="price-asc">价格从低到高</a>
+                    <a href="#" data-sort="price-desc">价格从高到低</a>
+                </div>
+            </div>
+
+            <!-- 图书网格 -->
+            <div class="book-grid" id="bookGrid">
+                <article class="book-card" data-cate="前端开发" data-price="99" data-title="JavaScript高级程序设计">
+                    <div class="thumb"><img src="image/java.jpg" alt="JavaScript高级程序设计" loading="lazy" decoding="async"></div>
+                    <h3>JavaScript高级程序设计</h3>
+                    <p class="author">[美] 马特·弗里斯比</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 99.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="前端开发" data-price="79" data-title="深入浅出HTML5">
+                    <div class="thumb"><img src="image/html5.jpg" alt="深入浅出HTML5" loading="lazy" decoding="async"></div>
+                    <h3>深入浅出HTML5</h3>
+                    <p class="author">朴灵</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 79.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="算法与数据结构" data-price="89" data-title="数据结构与算法">
+                    <div class="thumb"><img src="image/data.jpg" alt="数据结构与算法" loading="lazy" decoding="async"></div>
+                    <h3>数据结构与算法</h3>
+                    <p class="author">严蔚敏</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 89.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="前端开发" data-price="118" data-title="Vue.js设计与实现">
+                    <div class="thumb"><img src="image/data.jpg" alt="Vue.js设计与实现" loading="lazy" decoding="async"></div>
+                    <h3>Vue.js设计与实现</h3>
+                    <p class="author">霍春阳</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 118.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="前端开发" data-price="69" data-title="CSS世界">
+                    <div class="thumb"><img src="image/html5.jpg" alt="CSS世界" loading="lazy" decoding="async"></div>
+                    <h3>CSS世界</h3>
+                    <p class="author">张鑫旭</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 69.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="计算机基础" data-price="139" data-title="深入理解计算机系统">
+                    <div class="thumb"><img src="image/data.jpg" alt="深入理解计算机系统" loading="lazy" decoding="async"></div>
+                    <h3>深入理解计算机系统</h3>
+                    <p class="author">[美] 兰德尔·E·布莱恩特</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 139.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="后端开发" data-price="85" data-title="Node.js实战">
+                    <div class="thumb"><img src="image/java.jpg" alt="Node.js实战" loading="lazy" decoding="async"></div>
+                    <h3>Node.js实战</h3>
+                    <p class="author">陈思奇</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 85.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="后端开发" data-price="89" data-title="Python编程从入门到实践">
+                    <div class="thumb"><img src="image/data.jpg" alt="Python编程从入门到实践" loading="lazy" decoding="async"></div>
+                    <h3>Python编程从入门到实践</h3>
+                    <p class="author">[美] 埃里克·马瑟斯</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 89.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="算法与数据结构" data-price="128" data-title="算法导论">
+                    <div class="thumb"><img src="image/data.jpg" alt="算法导论" loading="lazy" decoding="async"></div>
+                    <h3>算法导论</h3>
+                    <p class="author">[美] 托马斯·科尔曼</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 128.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="数据库" data-price="109" data-title="MySQL技术内幕">
+                    <div class="thumb"><img src="image/data.jpg" alt="MySQL技术内幕" loading="lazy" decoding="async"></div>
+                    <h3>MySQL技术内幕</h3>
+                    <p class="author">姜承尧</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 109.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="计算机基础" data-price="108" data-title="重构：改善既有代码的设计">
+                    <div class="thumb"><img src="image/java.jpg" alt="重构：改善既有代码的设计" loading="lazy" decoding="async"></div>
+                    <h3>重构：改善既有代码的设计</h3>
+                    <p class="author">[美] 马丁·福勒</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 108.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+
+                <article class="book-card" data-cate="计算机基础" data-price="99" data-title="计算机网络：自顶向下方法">
+                    <div class="thumb"><img src="image/data.jpg" alt="计算机网络：自顶向下方法" loading="lazy" decoding="async"></div>
+                    <h3>计算机网络：自顶向下方法</h3>
+                    <p class="author">[美] 詹姆斯·库罗斯</p>
+                    <div class="product-foot">
+                        <span class="price">¥ 99.00</span>
+                        <button class="buy-btn" aria-label="加入购物车"></button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination" id="pagination"></div>
+
+        </section>
+    </div>
+</main>
+
+<!-- 5. 底部服务保障 -->
+<section class="footer-services">
+    <div class="container">
+        <div class="service-item">
+            <h4>购物指南</h4>
+            <p>
+                <a href="#">购物流程</a><br>
+                <a href="#">会员介绍</a><br>
+                <a href="#">联系客服</a>
+            </p>
+        </div>
+        <div class="service-item">
+            <h4>配送方式</h4>
+            <p>
+                <a href="#">上门自提</a><br>
+                <a href="#">限时达</a>
+            </p>
+        </div>
+        <div class="service-item">
+            <h4>支付方式</h4>
+            <p>
+                <a href="#">货到付款</a><br>
+                <a href="#">在线支付</a>
+            </p>
+        </div>
+        <div class="service-item">
+            <h4>售后服务</h4>
+            <p>
+                <a href="#">售后政策</a><br>
+                <a href="#">价格保护</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- 6. 版权信息 -->
+<footer class="footer-copyright">
+    <div class="container">
+        <p>Copyright © 2020-2026 叮叮书店 版权所有 | 京ICP证000001号 音像制品经营许可证</p>
+        <p>通讯地址：清华大学学研大厦A座　电话：(010) 00000000　网管信箱：netadmin@tup.tsinghua.edu.cn</p>
+    </div>
+</footer>
+
+<div id="backTop" role="button" tabindex="0" aria-label="返回顶部">↑</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    'use strict';
+
+    /* =========================================================
+       元素引用
+       ========================================================= */
+    const grid        = document.getElementById('bookGrid');
+    const pagination  = document.getElementById('pagination');
+    const resultCount = document.getElementById('resultCount');
+    const cateList    = document.getElementById('cateList');
+    const sortBar     = document.getElementById('sortBar');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn   = document.getElementById('searchButton');
+    const kwSep       = document.getElementById('kwSep');
+    const kwCrumb     = document.getElementById('kwCrumb');
+    const toast       = document.getElementById('toast');
+    const cartBadge   = document.getElementById('cartBadge');
+    const backTop     = document.getElementById('backTop');
+
+    // 缓存所有图书卡片，并记录原始顺序
+    const allBooks = Array.from(grid.querySelectorAll('.book-card'));
+    allBooks.forEach((book, i) => book.dataset.index = i);
+
+    /* =========================================================
+       状态
+       ========================================================= */
+    const state = {
+        cate: '全部图书',
+        keyword: '',
+        sort: 'default',
+        page: 1,
+        perPage: 8
+    };
+
+    /* =========================================================
+       1. 分类数量统计
+       ========================================================= */
+    function updateCateCounts() {
+        cateList.querySelectorAll('a').forEach(a => {
+            const cate = a.dataset.cate;
+            const n = cate === '全部图书'
+                ? allBooks.length
+                : allBooks.filter(b => b.dataset.cate === cate).length;
+            a.querySelector('.count').textContent = n;
+        });
+    }
+
+    /* =========================================================
+       2. 筛选 + 排序
+       ========================================================= */
+    function getFilteredBooks() {
+        const kw = state.keyword.trim().toLowerCase();
+
+        let list = allBooks.filter(book => {
+            if (state.cate !== '全部图书' && book.dataset.cate !== state.cate) {
+                return false;
+            }
+            if (kw && !book.dataset.title.toLowerCase().includes(kw)) {
+                return false;
+            }
+            return true;
+        });
+
+        if (state.sort === 'price-asc') {
+            list.sort((a, b) => +a.dataset.price - +b.dataset.price);
+        } else if (state.sort === 'price-desc') {
+            list.sort((a, b) => +b.dataset.price - +a.dataset.price);
+        } else {
+            list.sort((a, b) => +a.dataset.index - +b.dataset.index);
+        }
+
+        return list;
+    }
+
+    /* =========================================================
+       3. 渲染
+       ========================================================= */
+    function render() {
+        const list = getFilteredBooks();
+        resultCount.textContent = list.length;
+
+        const totalPages = Math.max(1, Math.ceil(list.length / state.perPage));
+        if (state.page > totalPages) state.page = totalPages;
+
+        const start = (state.page - 1) * state.perPage;
+        const pageList = list.slice(start, start + state.perPage);
+
+        allBooks.forEach(b => b.classList.add('hidden'));
+        pageList.forEach(b => b.classList.remove('hidden'));
+
+        // 空状态
+        let empty = grid.querySelector('.empty-tip');
+        if (list.length === 0) {
+            if (!empty) {
+                empty = document.createElement('div');
+                empty.className = 'empty-tip';
+                empty.innerHTML = '<span class="big">🔍</span>没有找到符合条件的图书，换个条件试试～';
+                grid.appendChild(empty);
+            }
+            empty.classList.remove('hidden');
+        } else if (empty) {
+            empty.classList.add('hidden');
+        }
+
+        renderPagination(totalPages);
+    }
+
+    /* =========================================================
+       4. 分页
+       ========================================================= */
+    function renderPagination(totalPages) {
+        pagination.innerHTML = '';
+
+        if (totalPages <= 1) return;
+
+        const prev = document.createElement('a');
+        prev.textContent = '上一页';
+        if (state.page === 1) prev.classList.add('disabled');
+        prev.addEventListener('click', () => {
+            if (state.page > 1) {
+                state.page--;
+                render();
+                scrollToToolbar();
+            }
+        });
+        pagination.appendChild(prev);
+
+        for (let i = 1; i <= totalPages; i++) {
+            const a = document.createElement('a');
+            a.textContent = i;
+            if (i === state.page) a.classList.add('active');
+            a.addEventListener('click', () => {
+                state.page = i;
+                render();
+                scrollToToolbar();
+            });
+            pagination.appendChild(a);
+        }
+
+        const next = document.createElement('a');
+        next.textContent = '下一页';
+        if (state.page === totalPages) next.classList.add('disabled');
+        next.addEventListener('click', () => {
+            if (state.page < totalPages) {
+                state.page++;
+                render();
+                scrollToToolbar();
+            }
+        });
+        pagination.appendChild(next);
+    }
+
+    function scrollToToolbar() {
+        const top = document.querySelector('.toolbar').offsetTop - 70;
+        window.scrollTo({ top, behavior: 'smooth' });
+    }
+
+    /* =========================================================
+       5. 分类点击
+       ========================================================= */
+    cateList.addEventListener('click', e => {
+        const a = e.target.closest('a');
+        if (!a) return;
+        e.preventDefault();
+
+        cateList.querySelectorAll('a').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+
+        state.cate = a.dataset.cate;
+        state.page = 1;
+        render();
+    });
+
+    /* =========================================================
+       6. 排序点击
+       ========================================================= */
+    sortBar.addEventListener('click', e => {
+        const a = e.target.closest('a');
+        if (!a) return;
+        e.preventDefault();
+
+        sortBar.querySelectorAll('a').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+
+        state.sort = a.dataset.sort;
+        state.page = 1;
+        render();
+    });
+
+    /* =========================================================
+       7. 搜索（站内筛选 + 面包屑关键词）
+       ========================================================= */
+    function doSearch() {
+        const kw = searchInput.value.trim();
+        state.keyword = kw;
+        state.page = 1;
+
+        if (kw) {
+            kwSep.classList.remove('hidden');
+            kwCrumb.classList.remove('hidden');
+            kwCrumb.textContent = '“' + kw + '”';
+        } else {
+            kwSep.classList.add('hidden');
+            kwCrumb.classList.add('hidden');
+        }
+
+        render();
+    }
+
+    searchBtn.addEventListener('click', doSearch);
+    searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            doSearch();
+        }
+    });
+
+    /* =========================================================
+       8. 加入购物车（事件委托）+ toast
+       ========================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function updateCartBadge() {
+        if (!cartBadge) return;
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const total = cart.reduce((s, it) => s + (it.qty || 1), 0);
+        cartBadge.textContent = total > 0 ? total : '';
+    }
+
+    grid.addEventListener('click', e => {
+        if (!e.target.classList.contains('buy-btn')) return;
+        const card = e.target.closest('.book-card');
+        const title = card.querySelector('h3').textContent;
+
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const exist = cart.find(item => item.title === title);
+        if (exist) {
+            exist.qty = (exist.qty || 1) + 1;
+        } else {
+            cart.push({ title, price: +card.dataset.price, qty: 1 });
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        updateCartBadge();
+        showToast('✔ 已加入购物车：' + title);
+    });
+
+    /* =========================================================
+       9. 返回顶部
+       ========================================================= */
+    function toggleBackTop() {
+        backTop.classList.toggle('show', window.pageYOffset > 300);
+    }
+
+    window.addEventListener('scroll', toggleBackTop, { passive: true });
+    toggleBackTop();
+
+    backTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    backTop.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    });
+
+    /* =========================================================
+       初始化
+       ========================================================= */
+    updateCateCounts();
+    updateCartBadge();
+
+    // 支持从首页跳转过来 book.html?kw=关键词
+    const params  = new URLSearchParams(location.search);
+    const initKw  = (params.get('kw') || '').trim();
+
+    if (initKw) {
+        searchInput.value = initKw;
+        doSearch();
+    } else {
+        render();
+    }
+})();
+</script>
+
+</body>
+</html>

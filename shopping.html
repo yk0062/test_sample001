@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 叮叮书店</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+            color: #333;
+            background-color: #f5f6f8;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { display: block; max-width: 100%; }
+
+        .center { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* ===== 顶部条 ===== */
+        #top-advert {
+            background-color: #ffe9c7;
+            text-align: center;
+            padding: 8px 0;
+            font-size: 14px;
+            color: #b06a00;
+        }
+
+        /* ===== 头部 ===== */
+        #paper-top {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 16px 20px;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        #paper-top img { height: 48px; width: auto; border-radius: 8px; }
+
+        #paper-top .shop-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            letter-spacing: 1px;
+        }
+
+        #paper-top .back-home {
+            margin-left: auto;
+            font-size: 14px;
+            color: #ff6b35;
+            padding: 8px 20px;
+            border: 1px solid #ff6b35;
+            border-radius: 20px;
+            transition: all 0.2s;
+        }
+
+        #paper-top .back-home:hover { background-color: #ff6b35; color: #fff; }
+
+        /* ===== 页面标题 ===== */
+        .page-title {
+            font-size: 24px;
+            color: #2c3e50;
+            padding: 30px 0 20px;
+            border-left: 5px solid #ff6b35;
+            padding-left: 14px;
+            margin-top: 20px;
+        }
+
+        .page-title .count {
+            font-size: 15px;
+            color: #999;
+            font-weight: normal;
+            margin-left: 10px;
+        }
+
+        /* ===== 购物车主体 ===== */
+        .cart-box {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        /* 表头 */
+        .cart-header {
+            display: grid;
+            grid-template-columns: 48px 100px 1fr 110px 130px 120px 60px;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 24px;
+            background-color: #fafafa;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* 每一行商品 */
+        .cart-item {
+            display: grid;
+            grid-template-columns: 48px 100px 1fr 110px 130px 120px 60px;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            border-bottom: 1px solid #f5f5f5;
+            transition: background-color 0.2s;
+        }
+
+        .cart-item:hover { background-color: #fffaf7; }
+        .cart-item:last-child { border-bottom: none; }
+
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #f0f0f0;
+        }
+
+        .item-info h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 6px;
+            font-weight: normal;
+        }
+
+        .item-info .author { font-size: 13px; color: #999; }
+
+        .item-price { font-size: 15px; color: #666; }
+
+        .item-subtotal {
+            font-size: 17px;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        /* 数量选择 */
+        .qty {
+            display: flex;
+            align-items: center;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .qty button {
+            width: 32px;
+            height: 34px;
+            border: none;
+            background-color: #fafafa;
+            color: #666;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .qty button:hover { background-color: #ff6b35; color: #fff; }
+        .qty button:disabled {
+            background-color: #f5f5f5;
+            color: #ccc;
+            cursor: not-allowed;
+        }
+        .qty button:disabled:hover { background-color: #f5f5f5; color: #ccc; }
+
+        .qty input {
+            width: 44px;
+            height: 34px;
+            border: none;
+            border-left: 1px solid #e0e0e0;
+            border-right: 1px solid #e0e0e0;
+            text-align: center;
+            font-size: 14px;
+            color: #333;
+            outline: none;
+            background-color: #fff;
+        }
+
+        /* 复选框 */
+        .checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: #ff6b35;
+            cursor: pointer;
+        }
+
+        /* 删除按钮 */
+        .del-btn {
+            background: none;
+            border: none;
+            color: #bbb;
+            font-size: 13px;
+            cursor: pointer;
+            transition: color 0.2s;
+            padding: 4px;
+        }
+
+        .del-btn:hover { color: #ff6b35; }
+
+        /* ===== 底部结算栏 ===== */
+        .cart-footer {
+            position: sticky;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 18px 24px;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .select-all {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .footer-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-right .del-selected {
+            font-size: 14px;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s;
+            background: none;
+            border: none;
+            padding: 4px 8px;
+        }
+
+        .footer-right .del-selected:hover { color: #ff6b35; }
+
+        .total-text { font-size: 14px; color: #666; }
+        .total-text .num {
+            color: #ff6b35;
+            font-weight: bold;
+            margin: 0 2px;
+        }
+
+        .total-price {
+            font-size: 26px;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            padding: 14px 48px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #ff6b35;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover:not(:disabled) {
+            background-color: #e85a28;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .checkout-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ===== 空购物车 ===== */
+        .empty {
+            text-align: center;
+            padding: 100px 20px;
+            color: #999;
+        }
+
+        .empty .icon { font-size: 64px; display: block; margin-bottom: 16px; }
+
+        .empty p { font-size: 16px; margin-bottom: 24px; }
+
+        .empty a {
+            display: inline-block;
+            padding: 12px 36px;
+            background-color: #ff6b35;
+            color: #fff;
+            border-radius: 24px;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .empty a:hover { background-color: #e85a28; }
+
+        /* ===== 页脚 ===== */
+        footer {
+            background-color: #2c3e50;
+            color: #cfd8e3;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #cfd8e3;
+            margin: 0 16px;
+            transition: color 0.2s;
+        }
+
+        footer a:hover { color: #ff6b35; }
+
+        /* ===== toast ===== */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 40px;
+            transform: translateX(-50%) translateY(20px);
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 900px) {
+            .cart-header { display: none; }
+
+            .cart-item {
+                grid-template-columns: 40px 80px 1fr;
+                grid-template-areas:
+                    "check img info"
+                    "check img price"
+                    "check img qty";
+                gap: 10px 14px;
+                padding: 16px;
+                position: relative;
+            }
+
+            .cart-item .checkbox { grid-area: check; align-self: start; margin-top: 4px; }
+            .cart-item img { grid-area: img; width: 80px; height: 80px; }
+            .item-info { grid-area: info; }
+            .item-price { grid-area: price; }
+            .item-price::before { content: "单价："; color: #999; font-size: 13px; }
+            .qty { grid-area: qty; }
+            .item-subtotal { display: none; }
+
+            .del-btn {
+                position: absolute;
+                right: 16px;
+                top: 16px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            #paper-top { flex-wrap: wrap; gap: 12px; }
+            #paper-top .shop-name { font-size: 17px; }
+            .page-title { font-size: 20px; }
+
+            .cart-footer { gap: 14px; padding: 16px; }
+            .footer-right { width: 100%; justify-content: space-between; margin-left: 0; }
+            .checkout-btn { padding: 12px 32px; font-size: 15px; }
+            .total-price { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="top-advert">叮叮书店 · 满 99 元包邮</div>
+
+    <!-- 头部 -->
+    <header id="paper-top" class="center">
+        <img src="image/image.jpg" alt="叮叮书店">
+        <span class="shop-name">购物车</span>
+        <a href="index.html" class="back-home">返回首页</a>
+    </header>
+
+    <main class="center">
+        <h1 class="page-title">
+            我的购物车
+            <span class="count" id="itemCount"></span>
+        </h1>
+
+        <form action="shopping.html" method="post" id="cartForm">
+            <div class="cart-box" id="cartBox">
+                <!-- 表头 -->
+                <div class="cart-header" id="cartHeader">
+                    <span>选择</span>
+                    <span>图片</span>
+                    <span>商品信息</span>
+                    <span>单价</span>
+                    <span>数量</span>
+                    <span>小计</span>
+                    <span>操作</span>
+                </div>
+                <!-- 商品行由 JS 动态渲染 -->
+                <div id="cartList"></div>
+            </div>
+
+            <!-- 底部结算栏 -->
+            <div class="cart-footer" id="cartFooter">
+                <label class="select-all">
+                    <input type="checkbox" class="checkbox" id="selectAll">
+                    全选
+                </label>
+                <div class="footer-right">
+                    <button type="button" class="del-selected" id="delSelected">删除选中</button>
+                    <span class="total-text">
+                        已选 <span class="num" id="checkedCount">0</span> 件，合计：
+                    </span>
+                    <span class="total-price" id="totalPrice">¥ 0.00</span>
+                    <button type="submit" class="checkout-btn" id="checkoutBtn">去结算</button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <a href="index.html">首页</a>
+        <a href="book.html">图书</a>
+        <a href="about.html">关于我们</a>
+        <a href="contact.html">联系</a>
+        <p style="margin-top: 14px; color: #8899a6; font-size: 13px;">
+            © 2026 新津孙笑川 叮叮书店. 保留所有权利.
+        </p>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        /* =========================================================
+           数据层：从 localStorage 读取图书页加购的数据
+           ========================================================= */
+        const STORAGE_KEY = 'cart';
+
+        // 图片映射
+        const IMG_MAP = {
+            'JavaScript高级程序设计': 'image/java.jpg',
+            '深入浅出HTML5':        'image/html5.jpg',
+            '数据结构与算法':        'image/data.jpg',
+            'Vue.js设计与实现':      'image/data.jpg',
+            'CSS世界':               'image/html5.jpg',
+            '深入理解计算机系统':     'image/data.jpg',
+            'Node.js实战':           'image/java.jpg',
+            'Python编程从入门到实践': 'image/data.jpg',
+            '算法导论':              'image/data.jpg',
+            'MySQL技术内幕':         'image/data.jpg',
+            '重构：改善既有代码的设计': 'image/java.jpg',
+            '计算机网络：自顶向下方法': 'image/data.jpg'
+        };
+        const DEFAULT_IMG = 'img/1.jpg';
+
+        // 作者映射（可选）
+        const AUTHOR_MAP = {
+            'JavaScript高级程序设计': '[美] 马特·弗里斯比',
+            '深入浅出HTML5':        '朴灵',
+            '数据结构与算法':        '严蔚敏',
+            'Vue.js设计与实现':      '霍春阳',
+            'CSS世界':               '张鑫旭',
+            '深入理解计算机系统':     '[美] 兰德尔·E·布莱恩特',
+            'Node.js实战':           '陈思奇',
+            'Python编程从入门到实践': '[美] 埃里克·马瑟斯',
+            '算法导论':              '[美] 托马斯·科尔曼',
+            'MySQL技术内幕':         '姜承尧',
+            '重构：改善既有代码的设计': '[美] 马丁·福勒',
+            '计算机网络：自顶向下方法': '[美] 詹姆斯·库罗斯'
+        };
+
+        // 读取购物车（结构：[{title, price, qty}, ...]）
+        function loadCart() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        // 保存购物车
+        function saveCart(cart) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+        }
+
+        /* =========================================================
+           状态
+           ========================================================= */
+        let cart = loadCart();          // 数据源
+        const checkedMap = {};          // title -> 是否勾选（刷新后重置为全选）
+
+        /* =========================================================
+           元素引用
+           ========================================================= */
+        const cartList      = document.getElementById('cartList');
+        const cartBox       = document.getElementById('cartBox');
+        const cartHeader    = document.getElementById('cartHeader');
+        const cartFooter    = document.getElementById('cartFooter');
+        const selectAll     = document.getElementById('selectAll');
+        const delSelected   = document.getElementById('delSelected');
+        const totalPrice    = document.getElementById('totalPrice');
+        const checkedCount  = document.getElementById('checkedCount');
+        const itemCount     = document.getElementById('itemCount');
+        const checkoutBtn   = document.getElementById('checkoutBtn');
+        const cartForm      = document.getElementById('cartForm');
+        const toast         = document.getElementById('toast');
+
+        /* =========================================================
+           Toast
+           ========================================================= */
+        let toastTimer = null;
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+        }
+
+        /* =========================================================
+           渲染购物车
+           ========================================================= */
+        function render() {
+            // ---- 空购物车 ----
+            if (cart.length === 0) {
+                cartHeader.style.display = 'none';
+                cartFooter.style.display = 'none';
+                itemCount.textContent = '';
+                cartList.innerHTML = `
+                    <div class="empty">
+                        <span class="icon">🛒</span>
+                        <p>购物车还是空的，快去挑选喜欢的图书吧～</p>
+                        <a href="book.html">去逛逛</a>
+                    </div>`;
+                return;
+            }
+
+            cartHeader.style.display = '';
+            cartFooter.style.display = '';
+
+            // ---- 渲染每一行 ----
+            cartList.innerHTML = cart.map((item, i) => {
+                // 默认勾选：用 checkedMap 记录，未记录过的默认勾选
+                if (!(item.title in checkedMap)) checkedMap[item.title] = true;
+                const checked = checkedMap[item.title] ? 'checked' : '';
+                const img     = IMG_MAP[item.title] || DEFAULT_IMG;
+                const author  = AUTHOR_MAP[item.title] || '';
+                const subtotal = (item.price * item.qty).toFixed(2);
+
+                return `
+                    <div class="cart-item" data-index="${i}">
+                        <input type="checkbox" class="checkbox item-check"
+                               name="item" value="${i}" ${checked}>
+                        <img src="${img}" alt="${escapeHtml(item.title)}">
+                        <div class="item-info">
+                            <h3>${escapeHtml(item.title)}</h3>
+                            ${author ? `<p class="author">${escapeHtml(author)}</p>` : ''}
+                        </div>
+                        <span class="item-price">¥ ${item.price.toFixed(2)}</span>
+                        <div class="qty">
+                            <button type="button" class="qty-minus" ${item.qty <= 1 ? 'disabled' : ''}>−</button>
+                            <input type="text" name="qty_${i}" value="${item.qty}" readonly>
+                            <button type="button" class="qty-plus">+</button>
+                        </div>
+                        <span class="item-subtotal">¥ ${subtotal}</span>
+                        <button type="button" class="del-btn">删除</button>
+                    </div>`;
+            }).join('');
+
+            // ---- 商品总数 ----
+            itemCount.textContent = `（共 ${cart.length} 种商品）`;
+
+            updateTotal();
+        }
+
+        /* =========================================================
+           更新小计 / 合计 / 全选状态
+           ========================================================= */
+        function updateTotal() {
+            let total = 0;
+            let count = 0;
+
+            cart.forEach((item, i) => {
+                if (checkedMap[item.title]) {
+                    total += item.price * item.qty;
+                    count += item.qty;
+                }
+            });
+
+            totalPrice.textContent  = '¥ ' + total.toFixed(2);
+            checkedCount.textContent = count;
+
+            const totalItems = cart.length;
+            const checkedItems = cart.filter(it => checkedMap[it.title]).length;
+            selectAll.checked = totalItems > 0 && checkedItems === totalItems;
+            selectAll.indeterminate = checkedItems > 0 && checkedItems < totalItems;
+
+            checkoutBtn.disabled = checkedItems === 0;
+        }
+
+        /* =========================================================
+           事件委托：数量加减、删除、勾选
+           ========================================================= */
+        cartList.addEventListener('click', e => {
+            const row = e.target.closest('.cart-item');
+            if (!row) return;
+            const index = +row.dataset.index;
+            const item  = cart[index];
+
+            // 数量 -
+            if (e.target.classList.contains('qty-minus')) {
+                if (item.qty > 1) {
+                    item.qty--;
+                    saveCart(cart);
+                    render();
+                }
+                return;
+            }
+
+            // 数量 +
+            if (e.target.classList.contains('qty-plus')) {
+                item.qty++;
+                saveCart(cart);
+                render();
+                return;
+            }
+
+            // 删除单行
+            if (e.target.classList.contains('del-btn')) {
+                if (confirm(`确定从购物车移除「${item.title}」吗？`)) {
+                    cart.splice(index, 1);
+                    delete checkedMap[item.title];
+                    saveCart(cart);
+                    render();
+                    showToast('已移除：' + item.title);
+                }
+                return;
+            }
+        });
+
+        // 勾选变化（change 事件）
+        cartList.addEventListener('change', e => {
+            if (!e.target.classList.contains('item-check')) return;
+            const index = +e.target.dataset.index;
+            const row   = e.target.closest('.cart-item');
+            const idx   = +row.dataset.index;
+            const item  = cart[idx];
+            checkedMap[item.title] = e.target.checked;
+            updateTotal();
+        });
+
+        /* =========================================================
+           全选 / 取消全选
+           ========================================================= */
+        selectAll.addEventListener('change', () => {
+            cart.forEach(item => {
+                checkedMap[item.title] = selectAll.checked;
+            });
+            // 同步 DOM 复选框
+            cartList.querySelectorAll('.item-check').forEach(cb => {
+                cb.checked = selectAll.checked;
+            });
+            updateTotal();
+        });
+
+        /* =========================================================
+           删除选中
+           ========================================================= */
+        delSelected.addEventListener('click', () => {
+            const checkedItems = cart.filter(it => checkedMap[it.title]);
+            if (checkedItems.length === 0) {
+                showToast('请先勾选要删除的商品');
+                return;
+            }
+            if (!confirm(`确定删除选中的 ${checkedItems.length} 种商品吗？`)) return;
+
+            cart = cart.filter(it => !checkedMap[it.title]);
+            Object.keys(checkedMap).forEach(k => delete checkedMap[k]);
+            saveCart(cart);
+            render();
+            showToast('已删除选中商品');
+        });
+
+        /* =========================================================
+           提交前：只保留勾选的商品（可选）
+           ========================================================= */
+        cartForm.addEventListener('submit', e => {
+            const checkedItems = cart.filter(it => checkedMap[it.title]);
+            if (checkedItems.length === 0) {
+                e.preventDefault();
+                showToast('请至少勾选一件商品');
+            }
+            // 这里按你的后端逻辑提交即可，form 的 action/method 不变
+        });
+
+        /* =========================================================
+           工具函数
+           ========================================================= */
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        /* =========================================================
+           初始化
+           ========================================================= */
+        render();
+    </script>
+</body>
+</html>
